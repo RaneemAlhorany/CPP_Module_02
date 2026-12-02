@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="m-both">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm textbook: quiet pages, one clear path through the material
+   IDEA a printed book with a night-sky cover; stars mark chapters, sections and key facts
+   PICTURE a still night-sky cover band holding the title and the full contents by part
+   COLOUR white page, night navy #18215a ink accents, one gold #d9a21b for stars; soft navy night theme
+   TYPE IBM Plex Sans Arabic for Arabic, IBM Plex Sans for English, IBM Plex Mono for code
+   LAYOUT sticky contents sidebar beside one 760px reading column; on phones a contents drawer */
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#12162a);--soft:light-dark(#f5f6fa,#191e36);--line:light-dark(#e3e6ef,#2a3150);--ink:light-dark(#1c2238,#e3e6f1);--ink2:light-dark(#4f5878,#a9b0cb);--mute:light-dark(#7a829f,#7f87a6);--navy:light-dark(#18215a,#aab6ff);--gold:#d9a21b;--goldtx:light-dark(#9a6d00,#f0c457);--night:#121a45;--code:light-dark(#f6f7fb,#0e1224);--codeline:light-dark(#e6e9f2,#262c48)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 "IBM Plex Sans Arabic","IBM Plex Sans",Tahoma,sans-serif;overflow-x:clip}
+a{color:var(--navy)}
+b{font-weight:600}
+code{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.84em;background:var(--soft);border:1px solid var(--line);padding:.05em .35em;border-radius:5px;overflow-wrap:anywhere;unicode-bidi:isolate;direction:ltr}
+.m-ar .en,.m-en .ar{display:none!important}
+.star5{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:var(--gold)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;gap:12px;padding:8px max(3vw,16px);min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none;margin-inline-end:auto;font-size:16px}
+.brand i{width:20px;height:20px;flex:none}
+.m-both .brand .en,.m-both .menu .en{display:none}
+.menu{display:none;font:inherit;font-size:15px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--soft)}
+.seg button{font:inherit;font-size:14px;color:var(--ink2);background:none;border:0;border-radius:8px;min-height:38px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.prog{height:2px;background:var(--gold);width:0}
+
+/* cover */
+.cover{position:relative;background:var(--night);color:#eef0fb;overflow:hidden}
+.cover svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.cin{position:relative;max-width:1180px;margin:0 auto;padding:clamp(36px,6vw,72px) max(4vw,16px) clamp(32px,5vw,56px)}
+.cover h1{margin:0;font-size:clamp(34px,5vw,52px);line-height:1.15;font-weight:700;text-wrap:balance}
+.cover h1{font-family:"IBM Plex Sans",sans-serif;font-size:clamp(56px,9vw,96px);line-height:1;letter-spacing:-.02em}
+.m-both .cover h1>.en{display:none}
+.cover h1 .sub{display:block;font:600 clamp(20px,2.6vw,28px)/1.4 "IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;color:#f0c457;margin-top:12px;letter-spacing:0}
+.cover h1 .sub .en{display:block;font:400 .7em/1.5 "IBM Plex Sans",sans-serif;color:#b9c0e4;margin-top:2px}
+.m-en .cover h1 .sub .en{font:600 1em/1.4 "IBM Plex Sans",sans-serif;color:#f0c457}
+.cover .intro{max-width:720px;margin:16px 0 0;color:#d4d8ef;font-size:17px}
+.cover .intro .en{display:block;text-align:left;font-family:"IBM Plex Sans",sans-serif;font-size:15px;color:#aab1d6;margin-top:6px;line-height:1.7}
+.facts{display:flex;flex-wrap:wrap;gap:6px 26px;margin:18px 0 0;padding:0;list-style:none;font-size:15px;color:#c6cbe8}
+.facts b{color:#f0c457;font-size:20px;margin-inline-end:6px}
+.contents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:30px}
+.cp{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+.cph{margin:0 0 6px;font-size:15px;font-weight:600;color:#f0c457}
+.cph .en{display:block;font:400 13px "IBM Plex Sans",sans-serif;color:#aab1d6}
+.m-en .cph .en{font:600 15px "IBM Plex Sans",sans-serif;color:#f0c457}
+.cp ol{list-style:none;margin:0;padding:0}
+.cp a{display:flex;gap:10px;align-items:baseline;color:#eef0fb;text-decoration:none;padding:5px 0;line-height:1.5;font-size:15px}
+.cp a:hover{color:#f0c457}
+.cp a b{color:#f0c457;min-width:1.4em;font-weight:600}
+.cp a .en{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:13px;color:#aab1d6}
+.m-en .cp a .en{font-size:15px;color:#eef0fb}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding:0 max(3vw,16px)}
+.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow-y:auto;padding:24px 0 40px;scrollbar-width:thin}
+.sp{font-size:13px;font-weight:600;color:var(--goldtx);margin:18px 0 4px;padding-inline-start:10px}
+.sp .en{display:block;font-weight:400;color:var(--mute);font-family:"IBM Plex Sans",sans-serif}
+.m-en .sp .en{font-weight:600;color:var(--goldtx)}
+.side a{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:14.5px;line-height:1.45}
+.side a b{color:var(--mute);font-weight:500;min-width:1.3em;font-family:"IBM Plex Sans",sans-serif}
+.side a .en{display:none}
+.m-en .side a .en{display:inline}
+.side a:hover{background:var(--soft);color:var(--ink)}
+.side a.on{background:var(--soft);color:var(--navy);font-weight:600}
+.side a.on b{color:var(--goldtx)}
+main{max-width:780px;width:100%;padding:8px 0 60px}
+
+/* chapters */
+.partband{display:flex;align-items:center;gap:12px;margin:56px 0 8px;color:var(--goldtx);font-size:15px;font-weight:600}
+.partband .en{color:var(--mute);font-weight:400;font-family:"IBM Plex Sans",sans-serif}
+.partband::after{content:"";flex:1;height:1px;background:var(--line)}
+.ch{padding:28px 0 8px;border-bottom:1px solid var(--line)}
+.ch:last-child{border-bottom:0}
+.chh{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.badge{position:relative;flex:none;width:56px;height:56px;display:grid;place-items:center}
+.nstar{position:absolute;inset:0;width:100%;height:100%;fill:var(--gold)}
+.badge b{position:relative;color:#1c1a10;font:700 17px "IBM Plex Sans",sans-serif;margin-top:5px}
+.chh h2{margin:0;font-size:clamp(28px,3.4vw,36px);line-height:1.25;font-weight:700;text-wrap:balance}
+.chh h2 span{display:block}
+.chh h2 .en{font:400 17px/1.4 "IBM Plex Sans",sans-serif;color:var(--mute);margin-top:4px}
+.m-en .chh h2 .en{font:700 clamp(28px,3.4vw,36px)/1.25 "IBM Plex Sans",sans-serif;color:var(--ink);margin:0}
+
+/* bilingual text: Arabic first, English directly under it */
+.bi{margin:12px 0}
+.bi>*{margin:0}
+.bi .en{font-family:"IBM Plex Sans",sans-serif;font-size:15.5px;line-height:1.7;color:var(--ink2);margin-top:4px}
+.m-en .bi .en{font-size:17px;color:var(--ink);margin-top:0}
+.m-both .bi>.en,.m-both .list ul.en{background:var(--soft);border-radius:10px;padding:8px 14px;margin-top:8px}
+.m-both .list ul.en{padding-left:2.2em}
+.m-both .call .bi>.en{background:none;padding:6px 0 0;border-top:1px dashed color-mix(in srgb,var(--cs) 35%,transparent);border-radius:0}
+.m-both .ex .bi>.en{background:var(--bg)}
+.m-both h3 .en{text-align:right;padding:0 23px 0 0}
+.lead .ar{font-size:19px;color:var(--ink)}
+.lead .en{font-size:16px}
+ul.ar,ul.en{padding-inline-start:1.3em}
+.list li{margin:3px 0}
+.list ul.en{margin-top:8px;padding-left:2em}
+
+.inch{background:var(--soft);border-radius:12px;padding:12px 18px;margin:18px 0 8px}
+.inh{font-size:13px;font-weight:600;color:var(--mute);display:flex;gap:8px}
+.m-both .inh .en::before{content:"· "}
+.inch ol{margin:4px 0 0;padding-inline-start:1.4em;columns:2 220px;column-gap:28px}
+.inch li{break-inside:avoid;font-size:15px;line-height:1.5;padding:3px 0}
+.inch a{text-decoration:none;color:var(--navy)}
+.inch a:hover{text-decoration:underline}
+.inch a .en{display:none}
+.m-en .inch a .en{display:inline}
+
+h3{margin:40px 0 4px;font-size:22px;line-height:1.4;font-weight:600;display:flex;flex-direction:column}
+h3 .ar::before,.m-en h3 .en::before{content:"";display:inline-block;width:13px;height:13px;margin-inline-end:10px;background:var(--gold);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+h3 .en{font:400 15px/1.5 "IBM Plex Sans",sans-serif;color:var(--mute);padding-inline-start:23px}
+.m-en h3 .en{font:600 22px/1.4 "IBM Plex Sans",sans-serif;color:var(--ink);padding:0}
+
+/* code */
+.code{margin:18px 0;background:var(--code);border:1px solid var(--codeline);border-radius:12px;overflow:hidden;text-align:left}
+.code figcaption{display:flex;align-items:center;gap:10px;padding:4px 6px 4px 14px;border-bottom:1px solid var(--codeline);font:13px/1.4 "IBM Plex Sans",sans-serif;color:var(--mute)}
+.code .lang{font-weight:600;color:var(--ink2)}
+.code .cap{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{margin-left:auto;font:13px "IBM Plex Sans",sans-serif;color:var(--ink2);background:var(--bg);border:1px solid var(--codeline);border-radius:8px;min-height:34px;min-width:68px;padding:0 10px;cursor:pointer}
+.copy:hover{color:var(--ink)}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.65 "IBM Plex Mono",Consolas,monospace;color:var(--ink);tab-size:4}
+pre code{background:none;border:0;padding:0;font-size:inherit;overflow-wrap:normal}
+pre i{font-style:normal}
+pre .k{color:light-dark(#5b2bb5,#c3a6ff)}pre .t{color:light-dark(#0b6b8f,#7fd0f0)}pre .s{color:light-dark(#9a5a00,#f0c070)}pre .c{color:light-dark(#7c849e,#7a83a3)}pre .p{color:light-dark(#b1245a,#ff9ab8)}pre .n{color:light-dark(#18794e,#86e0b3)}
+
+/* callouts: tinted, one small star, no borders shouting */
+.call{margin:18px 0;border-radius:12px;padding:12px 16px;background:var(--cb)}
+.call.key{--cs:var(--gold);--ct:var(--goldtx);--cb:light-dark(#fdf6e3,#2a2616)}
+.call.tip{--cs:#3b8fd0;--ct:light-dark(#1f6aa5,#8cc6f2);--cb:light-dark(#eef5fc,#16233a)}
+.call.warn{--cs:#d4506e;--ct:light-dark(#b1314f,#f29ab0);--cb:light-dark(#fdf0f2,#2e1a24)}
+.call.ref{--cs:#4457d9;--ct:light-dark(#2f3fae,#a9b6ff);--cb:light-dark(#eef0ff,#1a1f40)}
+.refl{display:block;margin:4px 0 2px;font-weight:600;color:var(--ct);text-decoration:none;font-size:15px;line-height:1.5}
+.refl:hover{text-decoration:underline}
+.refl .en{display:block;font-weight:400;font-family:"IBM Plex Sans",sans-serif;font-size:14px}
+.m-en .refl .en{font-weight:600}
+.call.fix{--cs:#7a5cd6;--ct:light-dark(#5b3fb8,#bba6ff);--cb:light-dark(#f4f1fd,#211c3a)}
+.call .tag{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ct)}
+.call .tag .en{font-family:"IBM Plex Sans",sans-serif}
+.m-both .call .tag .en::before{content:"· "}
+.star{width:14px;height:14px;background:var(--cs);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.call .bi{margin:4px 0 0}
+
+/* tables */
+.scroll{overflow-x:auto}
+.tbl{margin:18px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:start}
+th{background:var(--soft);font-weight:600;font-size:14px;color:var(--ink2)}
+tbody tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+th>span,td>span{display:block}
+.m-both td>span.en,.m-both th>span.en{color:var(--mute);font-family:"IBM Plex Sans",sans-serif;font-size:.92em;text-align:right}
+.m-both td.en,.m-both th.en,td[dir=ltr]{font-family:"IBM Plex Sans",sans-serif}
+.m-both td.en{color:var(--ink2)}
+
+/* summary + exercises */
+.sum{margin:36px 0 12px;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.sum h4{margin:0 0 4px;font-size:17px;display:flex;gap:8px;align-items:center}
+.sum h4::before{content:"";width:16px;height:16px;background:var(--gold);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.sum h4 .en{font:400 15px "IBM Plex Sans",sans-serif;color:var(--mute)}
+.m-both .sum h4 .en::before{content:"· "}
+.m-en .sum h4 .en{font-weight:600;color:var(--ink);font-size:17px}
+.stars ul{list-style:none;padding:0;margin:0}
+.stars li{position:relative;padding-inline-start:22px;margin:4px 0}
+.stars li::before{content:"";position:absolute;inset-inline-start:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.stars ul.en{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.m-en .stars ul.en{margin-top:0;padding-top:0;border:0}
+.ex{margin:16px 0;background:var(--soft);border-radius:14px;padding:14px 18px}
+.qh{font-size:13px;font-weight:600;color:var(--navy);display:flex;gap:8px}
+.m-both .qh .en::before{content:"· "}
+details{margin-top:8px}
+summary{cursor:pointer;display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;border-radius:9px;background:var(--bg);border:1px solid var(--line);color:var(--navy);font-size:14px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+.m-both summary .en::before{content:"· "}
+details[open] .code{background:var(--bg)}
+
+.pn{display:flex;flex-wrap:wrap;gap:12px;margin:36px 0 20px}
+.pn a{flex:1 1 220px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 16px;line-height:1.5}
+.pn a:hover{border-color:var(--gold)}
+.pn small{color:var(--mute);font-size:13px;display:flex;gap:6px}
+.pn .next{text-align:end}.pn .next small{justify-content:flex-end}
+.pn span.en{font-size:14px;color:var(--ink2)}
+.m-en .pn span.en{font-size:16px;color:var(--ink)}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px;padding:22px 16px 40px}
+footer .en{display:block;font-family:"IBM Plex Sans",sans-serif}
+.m-en footer .en{display:block}
+
+/* phones and narrow panes: drawer contents */
+@media(max-width:960px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .menu{display:inline-flex;align-items:center}
+  .side{position:fixed;top:61px;bottom:0;inset-inline-start:0;width:min(320px,86vw);max-height:none;background:var(--bg);border-inline-end:1px solid var(--line);padding:8px 14px 40px;z-index:30;transform:translateX(105%);visibility:hidden;transition:transform .2s ease,visibility .2s}
+  html[dir=ltr] .side{transform:translateX(-105%)}
+  body.open .side{transform:none;visibility:visible}
+  body.open .shade{display:block}
+  main{margin:0 auto}
+}
+.shade{display:none;position:fixed;inset:61px 0 0;background:rgba(10,14,30,.35);z-index:25}
+@media(max-width:600px){body{font-size:16px}.brand span{display:none}.seg button{padding:0 9px;font-size:13px}table{font-size:13.5px}th,td{padding:7px 8px}pre{font-size:13px}.badge{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
+@media print{.top,.side,.shade,.copy,.pn{display:none!important}.wrap{display:block}body{background:#fff;color:#111}.cover{background:#fff;color:#111}.cover svg.sky{display:none}.ch{break-before:page}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="side"><span class="ar" lang="ar">الفهرس</span><span class="en" lang="en">Contents</span></button>
+    <a class="brand" href="#top"><i class="star5"></i><span><span class="ar" lang="ar"><bdi>C02</bdi> · كتاب النجوم في <bdi>C++</bdi></span><span class="en" lang="en">C02 · The C++ Star Book</span></span></a>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" id="m-both" data-m="both" aria-pressed="true">عربي + EN</button>
+      <button type="button" id="m-ar" data-m="ar" aria-pressed="false">عربي</button>
+      <button type="button" id="m-en" data-m="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<section class="cover" id="top">
+  <svg class="sky" id="sky" aria-hidden="true"></svg>
+  <div class="cin">
+    <h1><span class="ar" lang="ar"><bdi>C02</bdi></span><span class="en" lang="en">C02</span><span class="sub"><span class="ar" lang="ar">كتاب النجوم في <bdi>C++</bdi> · المستوى الثالث</span><span class="en" lang="en">The C++ Star Book · Level 3</span></span></h1>
+    <p class="intro"><span class="ar" lang="ar">المستوى الثالث بعد <bdi>C00</bdi> و<bdi>C01</bdi>: نسخ الكائنات والشكل القانوني، وتحميل المعاملات، والأعداد ذات الفاصلة الثابتة، وبناء صنف <bdi>Fixed</bdi> كامل. ما سبق شرحه لا يتكرر، بل تجد إشارة إلى فصله.</span><span class="en" lang="en" dir="ltr">Level three, after C00 and C01: copying objects and the canonical form, operator overloading, fixed-point numbers, and building a complete Fixed class. Nothing already explained is repeated; you get a pointer to its chapter instead.</span></p>
+    <ul class="facts">
+      <li><b>8</b><span class="ar" lang="ar">فصلاً</span><span class="en" lang="en"> chapters</span></li>
+      <li><b>41</b><span class="ar" lang="ar">مثالاً</span><span class="en" lang="en"> examples</span></li>
+      <li><b>8</b><span class="ar" lang="ar">تمريناً</span><span class="en" lang="en"> exercises</span></li>
+    </ul>
+    <nav class="contents" aria-label="Contents"><section class="cp"><h3 class="cph"><span class="ar" lang="ar">الجزء 1 · قبل البدء</span><span class="en" lang="en">Part 1 · Before you begin</span></h3><ol><li><a href="#intro"><b>0</b><span><span class="ar" lang="ar">كيف تقرأ C02</span><span class="en" lang="en">How to read C02</span></span></a></li></ol></section><section class="cp"><h3 class="cph"><span class="ar" lang="ar">الجزء 2 · نسخ الكائنات</span><span class="en" lang="en">Part 2 · Copying objects</span></h3><ol><li><a href="#ocf"><b>1</b><span><span class="ar" lang="ar">النسخ والشكل القانوني</span><span class="en" lang="en">Copying and the canonical form</span></span></a></li><li><a href="#overloading"><b>2</b><span><span class="ar" lang="ar">تحميل المعاملات</span><span class="en" lang="en">Operator overloading</span></span></a></li></ol></section><section class="cp"><h3 class="cph"><span class="ar" lang="ar">الجزء 3 · الأعداد ذات الفاصلة الثابتة</span><span class="en" lang="en">Part 3 · Fixed-point numbers</span></h3><ol><li><a href="#fixedpoint"><b>3</b><span><span class="ar" lang="ar">الفاصلة الثابتة من الداخل</span><span class="en" lang="en">Fixed-point from the inside</span></span></a></li></ol></section><section class="cp"><h3 class="cph"><span class="ar" lang="ar">الجزء 4 · معاملات Fixed</span><span class="en" lang="en">Part 4 · The operators of Fixed</span></h3><ol><li><a href="#compare"><b>4</b><span><span class="ar" lang="ar">معاملات المقارنة</span><span class="en" lang="en">Comparison operators</span></span></a></li><li><a href="#arith"><b>5</b><span><span class="ar" lang="ar">المعاملات الحسابية</span><span class="en" lang="en">Arithmetic operators</span></span></a></li><li><a href="#incdec"><b>6</b><span><span class="ar" lang="ar">الزيادة والنقصان</span><span class="en" lang="en">Increment and decrement</span></span></a></li><li><a href="#minmax"><b>7</b><span><span class="ar" lang="ar">min و max الثابتتان</span><span class="en" lang="en">The static min and max</span></span></a></li></ol></section><section class="cp"><h3 class="cph"><span class="ar" lang="ar">الجزء 5 · المشروع والملاحق</span><span class="en" lang="en">Part 5 · Project and appendices</span></h3><ol><li><a href="#project"><b>8</b><span><span class="ar" lang="ar">المشروع النهائي: صنف Fixed كامل</span><span class="en" lang="en">Final project: the complete Fixed class</span></span></a></li><li><a href="#glossary"><b>A</b><span><span class="ar" lang="ar">قاموس المصطلحات الجديدة</span><span class="en" lang="en">Glossary of new terms</span></span></a></li><li><a href="#cheatsheet"><b>B</b><span><span class="ar" lang="ar">ورقة المراجعة السريعة</span><span class="en" lang="en">Quick reference</span></span></a></li></ol></section></nav>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Chapters"><div class="sp"><span class="ar" lang="ar">قبل البدء</span><span class="en" lang="en">Before you begin</span></div><a href="#intro"><b>0</b><span class="ar" lang="ar">كيف تقرأ C02</span><span class="en" lang="en">How to read C02</span></a><div class="sp"><span class="ar" lang="ar">نسخ الكائنات</span><span class="en" lang="en">Copying objects</span></div><a href="#ocf"><b>1</b><span class="ar" lang="ar">النسخ والشكل القانوني</span><span class="en" lang="en">Copying and the canonical form</span></a><a href="#overloading"><b>2</b><span class="ar" lang="ar">تحميل المعاملات</span><span class="en" lang="en">Operator overloading</span></a><div class="sp"><span class="ar" lang="ar">الأعداد ذات الفاصلة الثابتة</span><span class="en" lang="en">Fixed-point numbers</span></div><a href="#fixedpoint"><b>3</b><span class="ar" lang="ar">الفاصلة الثابتة من الداخل</span><span class="en" lang="en">Fixed-point from the inside</span></a><div class="sp"><span class="ar" lang="ar">معاملات Fixed</span><span class="en" lang="en">The operators of Fixed</span></div><a href="#compare"><b>4</b><span class="ar" lang="ar">معاملات المقارنة</span><span class="en" lang="en">Comparison operators</span></a><a href="#arith"><b>5</b><span class="ar" lang="ar">المعاملات الحسابية</span><span class="en" lang="en">Arithmetic operators</span></a><a href="#incdec"><b>6</b><span class="ar" lang="ar">الزيادة والنقصان</span><span class="en" lang="en">Increment and decrement</span></a><a href="#minmax"><b>7</b><span class="ar" lang="ar">min و max الثابتتان</span><span class="en" lang="en">The static min and max</span></a><div class="sp"><span class="ar" lang="ar">المشروع والملاحق</span><span class="en" lang="en">Project and appendices</span></div><a href="#project"><b>8</b><span class="ar" lang="ar">المشروع النهائي: صنف Fixed كامل</span><span class="en" lang="en">Final project: the complete Fixed class</span></a><a href="#glossary"><b>A</b><span class="ar" lang="ar">قاموس المصطلحات الجديدة</span><span class="en" lang="en">Glossary of new terms</span></a><a href="#cheatsheet"><b>B</b><span class="ar" lang="ar">ورقة المراجعة السريعة</span><span class="en" lang="en">Quick reference</span></a></nav>
+  <main>
+<div class="partband" id="part1"><span class="ar" lang="ar">الجزء 1 · قبل البدء</span><span class="en" lang="en">Part 1 · Before you begin</span></div>
+<article class="ch" id="intro">
+<header class="chh"><div class="badge"><svg class="nstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61.8 37.6 97.6 38.2 69.1 59.8 79.4 94 50 73.6 20.6 94 30.9 59.8 2.4 38.2 38.2 37.6Z"/></svg><b>0</b></div>
+<h2><span class="ar" lang="ar" dir="rtl">كيف تقرأ C02</span><span class="en" lang="en" dir="ltr">How to read C02</span></h2></header>
+<div class="bi lead"><p class="ar" dir="rtl" lang="ar">هذا الكتاب هو المستوى الثالث، ويكمل بعد <bdi>C00</bdi> وC01. موضوعه الكبير: كيف نجعل صنفاً نكتبه بأنفسنا يتصرف مثل الأنواع المدمجة، فيُنسخ ويُسند ويُجمع ويُقارن ويُطبع.</p><p class="en" dir="ltr" lang="en">This book is level three and continues after C00 and C01. Its big theme: how to make a class you write behave like a built-in type, so it can be copied, assigned, added, compared and printed.</p></div>
+<nav class="inch"><div class="inh"><span class="ar" lang="ar">في هذا الفصل</span><span class="en" lang="en">In this chapter</span></div><ol><li><a href="#intro-1"><span class="ar" lang="ar">العلاقة مع <bdi>C00</bdi> و <bdi>C01</bdi></span><span class="en" lang="en">How this book relates to C00 and C01</span></a></li><li><a href="#intro-2"><span class="ar" lang="ar">الخيط الذي يجمع الكتاب</span><span class="en" lang="en">The thread through the book</span></a></li></ol></nav>
+<h3 id="intro-1"><span class="ar" lang="ar" dir="rtl">العلاقة مع <bdi>C00</bdi> و <bdi>C01</bdi></span><span class="en" lang="en" dir="ltr">How this book relates to C00 and C01</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">لا يتكرر هنا شرح موجود في الكتابين السابقين. عندما يعتمد فصل على فكرة سابقة، يظهر صندوق أزرق <b>سبق في <bdi>C00</bdi></b> أو <b>سبق في <bdi>C01</bdi></b> فيه رقم الفصل واسمه ورابط إليه، مع تذكير قصير.</p><p class="en" dir="ltr" lang="en">Nothing explained in the two earlier books is repeated. When a chapter depends on an earlier idea, a blue box <b>Already in C00</b> or <b>Already in C01</b> shows the chapter's number, name and link, with a short reminder.</p></div><aside class="call ref"><div class="tag"><span class="star"></span><span class="ar" lang="ar">سبق في <bdi>C01</bdi></span><span class="en" lang="en">Already in C01</span></div><a class="refl" href="https://claude.ai/artifact/Rocje6ZjYH6kEGzWtrAiVc#thisptr"><span class="ar" lang="ar"><bdi>C01</bdi> · الفصل 2: المؤشر this بعمق</span><span class="en" lang="en" dir="ltr">C01 · Chapter 2: The this pointer in depth</span></a><div class="bi "><p class="ar" dir="rtl" lang="ar"><code dir="ltr">*this</code> هو الكائن الحالي، وإرجاعه بمرجع <code dir="ltr">Fixed&amp;</code> يسمح بتسلسل الاستدعاءات. ستراه في كل معامل إسناد.</p><p class="en" dir="ltr" lang="en"><code dir="ltr">*this</code> is the current object, and returning it by reference <code dir="ltr">Fixed&amp;</code> enables chaining. You will see it in every assignment operator.</p></div></aside><h3 id="intro-2"><span class="ar" lang="ar" dir="rtl">الخيط الذي يجمع الكتاب</span><span class="en" lang="en" dir="ltr">The thread through the book</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">كل الفصول تبني صنفاً واحداً اسمه <code dir="ltr">Fixed</code>: عدد بفاصلة ثابتة يخزّن قيمة عشرية داخل <code dir="ltr">int</code>. في كل فصل نضيف قدرة جديدة، وفي النهاية يكون الصنف كاملاً ويطبع نفس مخرجات تمرين 42 بالضبط.</p><p class="en" dir="ltr" lang="en">Every chapter builds one class named <code dir="ltr">Fixed</code>: a fixed-point number that stores a decimal value inside an <code dir="ltr">int</code>. Each chapter adds a new ability, and at the end the class is complete and prints exactly the output the 42 exercise expects.</p></div><div class="scroll tbl"><table><thead><tr><th><span class="ar" lang="ar" dir="rtl">الفصل</span><span class="en" lang="en" dir="ltr">Chapter</span></th><th dir="rtl">ما يضيفه إلى <bdi>Fixed</bdi></th><th dir="ltr">What it adds to Fixed</th></tr></thead><tbody><tr><td dir="ltr">1</td><td dir="rtl">النسخ والإسناد والشكل القانوني</td><td dir="ltr">Copying, assignment and the canonical form</td></tr><tr><td dir="ltr">2</td><td dir="rtl">فكرة تحميل المعاملات و<code dir="ltr">operator&lt;&lt;</code></td><td dir="ltr">The idea of operator overloading and <code dir="ltr">operator&lt;&lt;</code></td></tr><tr><td dir="ltr">3</td><td dir="rtl">القيمة الخام والتحويل من وإلى <code dir="ltr">int</code> و<code dir="ltr">float</code></td><td dir="ltr">The raw value and converting to and from <code dir="ltr">int</code> and <code dir="ltr">float</code></td></tr><tr><td dir="ltr">4</td><td dir="rtl">المقارنة <code dir="ltr">&lt;</code> و<code dir="ltr">==</code> وأخواتها</td><td dir="ltr">Comparison: <code dir="ltr">&lt;</code>, <code dir="ltr">==</code> and the rest</td></tr><tr><td dir="ltr">5</td><td dir="rtl">الحساب <code dir="ltr">+</code> و<code dir="ltr">-</code> و<code dir="ltr">*</code> و<code dir="ltr">/</code></td><td dir="ltr">Arithmetic: <code dir="ltr">+</code>, <code dir="ltr">-</code>, <code dir="ltr">*</code>, <code dir="ltr">/</code></td></tr><tr><td dir="ltr">6</td><td dir="rtl"><code dir="ltr">++</code> و<code dir="ltr">--</code> القبلية والبعدية</td><td dir="ltr">Prefix and postfix <code dir="ltr">++</code> and <code dir="ltr">--</code></td></tr><tr><td dir="ltr">7</td><td dir="rtl"><code dir="ltr">min</code> و<code dir="ltr">max</code> الثابتتان</td><td dir="ltr">The static <code dir="ltr">min</code> and <code dir="ltr">max</code></td></tr><tr><td dir="ltr">8</td><td dir="rtl">المشروع الكامل</td><td dir="ltr">The complete project</td></tr></tbody></table></div><aside class="call key"><div class="tag"><span class="star"></span><span class="ar" lang="ar">مهم</span><span class="en" lang="en">Key</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">كل الأمثلة بمعيار <bdi dir="ltr">C++98</bdi> مع <code dir="ltr">-Wall -Wextra -Werror</code>، والمشروع النهائي يطبع مخرجات التمرين الرسمية حرفياً.</p><p class="en" dir="ltr" lang="en">Every example is <bdi dir="ltr">C++98</bdi> with <code dir="ltr">-Wall -Wextra -Werror</code>, and the final project prints the official exercise output word for word.</p></div></aside>
+<nav class="pn"><a href="#ocf" class="next"><small><span class="ar" lang="ar">التالي</span><span class="en" lang="en">Next</span></small><span class="ar" lang="ar">النسخ والشكل القانوني</span><span class="en" lang="en">Copying and the canonical form</span></a></nav></article>
+<div class="partband" id="part2"><span class="ar" lang="ar">الجزء 2 · نسخ الكائنات</span><span class="en" lang="en">Part 2 · Copying objects</span></div>
+<article class="ch" id="ocf">
+<header class="chh"><div class="badge"><svg class="nstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61.8 37.6 97.6 38.2 69.1 59.8 79.4 94 50 73.6 20.6 94 30.9 59.8 2.4 38.2 38.2 37.6Z"/></svg><b>1</b></div>
+<h2><span class="ar" lang="ar" dir="rtl">النسخ والشكل القانوني</span><span class="en" lang="en" dir="ltr">Copying and the canonical form</span></h2></header>
+<div class="bi lead"><p class="ar" dir="rtl" lang="ar">ماذا يحدث عندما تكتب <code dir="ltr">Fixed b = a;</code> أو <code dir="ltr">b = a;</code>؟ دالتان مختلفتان تعملان، وفهم الفرق بينهما هو أساس ما يسمى <b>الشكل القانوني الأرثوذكسي (<bdi>Orthodox Canonical Form</bdi>)</b>.</p><p class="en" dir="ltr" lang="en">What happens when you write <code dir="ltr">Fixed b = a;</code> or <code dir="ltr">b = a;</code>? Two different functions run, and understanding the difference is the basis of what is called the <b>Orthodox Canonical Form</b>.</p></div>
+<nav class="inch"><div class="inh"><span class="ar" lang="ar">في هذا الفصل</span><span class="en" lang="en">In this chapter</span></div><ol><li><a href="#ocf-1"><span class="ar" lang="ar">مُنشئ النسخ</span><span class="en" lang="en">The copy constructor</span></a></li><li><a href="#ocf-2"><span class="ar" lang="ar">معامل الإسناد بالنسخ</span><span class="en" lang="en">The copy assignment operator</span></a></li><li><a href="#ocf-3"><span class="ar" lang="ar">الإسناد الذاتي</span><span class="en" lang="en">Self-assignment</span></a></li><li><a href="#ocf-4"><span class="ar" lang="ar">لماذا يهم ذلك؟ النسخ السطحي والعميق</span><span class="en" lang="en">Why it matters: shallow and deep copies</span></a></li><li><a href="#ocf-5"><span class="ar" lang="ar">الشكل القانوني الأرثوذكسي</span><span class="en" lang="en">The Orthodox Canonical Form</span></a></li><li><a href="#ocf-6"><span class="ar" lang="ar">تمرين <bdi>ex00</bdi>: <bdi>Fixed</bdi> الأول</span><span class="en" lang="en">Exercise ex00: the first Fixed</span></a></li></ol></nav>
+<aside class="call ref"><div class="tag"><span class="star"></span><span class="ar" lang="ar">سبق في <bdi>C00</bdi></span><span class="en" lang="en">Already in C00</span></div><a class="refl" href="https://claude.ai/artifact/MU1vPyxJZFyfEfDfCTLHKb#destructor"><span class="ar" lang="ar"><bdi>C00</bdi> · الفصل 9: الهادم</span><span class="en" lang="en" dir="ltr">C00 · Chapter 9: The destructor</span></a><div class="bi "><p class="ar" dir="rtl" lang="ar">ذكرنا "قاعدة الثلاثة" باختصار: الصنف الذي يحرر ذاكرة في هادمه يحتاج مُنشئ نسخ ومعامل إسناد خاصين. هنا نشرحهما بالكامل.</p><p class="en" dir="ltr" lang="en">We briefly mentioned the "Rule of Three": a class that frees memory in its destructor needs its own copy constructor and assignment operator. Here we explain them fully.</p></div></aside><h3 id="ocf-1"><span class="ar" lang="ar" dir="rtl">مُنشئ النسخ</span><span class="en" lang="en" dir="ltr">The copy constructor</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">مُنشئ النسخ يصنع <b>كائناً جديداً</b> نسخةً من كائن موجود. توقيعه ثابت دائماً:</p><p class="en" dir="ltr" lang="en">The copy constructor builds a <b>new object</b> as a copy of an existing one. Its signature is always the same:</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>ClassName(<i class="k">const</i> ClassName&amp; other);</code></pre></figure><div class="bi list"><ul class="ar" dir="rtl" lang="ar"><li><code dir="ltr">&amp;</code> لأننا لا نريد نسخ المصدر لكي ننسخه. لو مررناه بالقيمة لاستدعى مُنشئ النسخ نفسه مرة أخرى بلا نهاية، ولذلك يرفضه المترجم</li><li><code dir="ltr">const</code> لأن النسخ يقرأ من المصدر ولا يغيّره</li></ul><ul class="en" dir="ltr" lang="en"><li><code dir="ltr">&amp;</code> because we must not copy the source in order to copy it. Passing it by value would call the copy constructor again, forever, so the compiler refuses it</li><li><code dir="ltr">const</code> because copying reads the source and never changes it</li></ul></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="p">#include</i><i class="s"> &lt;iostream&gt;</i>
+
+<i class="k">class</i> MyClass
+{
+<i class="k">public</i>:
+    <i class="k">int</i> data;
+    MyClass(<i class="k">int</i> value) : data(value) {}
+    MyClass(<i class="k">const</i> MyClass&amp; other) : data(other.data)
+    {
+        <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; <i class="s">"Copy constructor called"</i> &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+    }
+};
+
+<i class="k">int</i> main()
+{
+    MyClass obj1(<i class="n">42</i>);
+    MyClass obj2 = obj1;   <i class="c">// copy constructor: a NEW object</i>
+    MyClass obj3(obj1);    <i class="c">// copy constructor: same thing, other syntax</i>
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; obj2.data &lt;&lt; <i class="s">" "</i> &lt;&lt; obj3.data &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;  <i class="c">// 42 42</i>
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></figure><aside class="call warn"><div class="tag"><span class="star"></span><span class="ar" lang="ar">تحذير</span><span class="en" lang="en">Warning</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar"><code dir="ltr">MyClass obj2 = obj1;</code> يبدو إسناداً بسبب علامة <code dir="ltr">=</code>، لكنه <b>إنشاء</b> لأن <code dir="ltr">obj2</code> يولد في هذا السطر. لذلك يُستدعى مُنشئ النسخ لا معامل الإسناد.</p><p class="en" dir="ltr" lang="en"><code dir="ltr">MyClass obj2 = obj1;</code> looks like assignment because of the <code dir="ltr">=</code>, but it is <b>construction</b>, since <code dir="ltr">obj2</code> is born on that line. So the copy constructor runs, not the assignment operator.</p></div></aside><div class="bi "><p class="ar" dir="rtl" lang="ar">يُستدعى مُنشئ النسخ أيضاً بصمت عندما تمرر كائناً <b>بالقيمة</b> إلى دالة، أو تعيده <b>بالقيمة</b> منها. هذا سبب آخر لتمرير الكائنات بـ <code dir="ltr">const &amp;</code>.</p><p class="en" dir="ltr" lang="en">The copy constructor also runs silently when you pass an object <b>by value</b> to a function, or return one <b>by value</b>. That is one more reason to pass objects by <code dir="ltr">const &amp;</code>.</p></div><h3 id="ocf-2"><span class="ar" lang="ar" dir="rtl">معامل الإسناد بالنسخ</span><span class="en" lang="en" dir="ltr">The copy assignment operator</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">معامل الإسناد ينسخ بيانات كائن إلى كائن <b>موجود مسبقاً</b>. لا يُنشئ شيئاً جديداً.</p><p class="en" dir="ltr" lang="en">The assignment operator copies one object's data into an object that <b>already exists</b>. It creates nothing new.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>ClassName&amp; <i class="k">operator</i>=(<i class="k">const</i> ClassName&amp; other);</code></pre></figure><div class="bi list"><ul class="ar" dir="rtl" lang="ar"><li><code dir="ltr">operator=</code> هو اسم الدالة، ومعناه "علامة = بعد تحميلها"</li><li><code dir="ltr">other</code> هو المصدر، و<code dir="ltr">*this</code> هو الهدف</li><li>يعيد <code dir="ltr">ClassName&amp;</code> أي الكائن الحالي نفسه، حتى يعمل الإسناد المتسلسل <code dir="ltr">a = b = c;</code> كما مع الأعداد</li></ul><ul class="en" dir="ltr" lang="en"><li><code dir="ltr">operator=</code> is the function's name, read as "the overloaded = sign"</li><li><code dir="ltr">other</code> is the source and <code dir="ltr">*this</code> is the destination</li><li>It returns <code dir="ltr">ClassName&amp;</code>, the current object itself, so chained assignment <code dir="ltr">a = b = c;</code> works as it does for numbers</li></ul></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>MyClass obj1(<i class="n">1</i>);
+MyClass obj2(<i class="n">2</i>);
+obj2 = obj1;      <i class="c">// both already exist: copy assignment operator</i></code></pre></figure><div class="scroll tbl"><table><thead><tr><th dir="ltr"></th><th><span class="ar" lang="ar" dir="rtl">مُنشئ النسخ</span><span class="en" lang="en" dir="ltr">Copy constructor</span></th><th><span class="ar" lang="ar" dir="rtl">معامل الإسناد</span><span class="en" lang="en" dir="ltr">Copy assignment</span></th></tr></thead><tbody><tr><td><span class="ar" lang="ar" dir="rtl">الهدف</span><span class="en" lang="en" dir="ltr">Destination</span></td><td><span class="ar" lang="ar" dir="rtl">كائن جديد</span><span class="en" lang="en" dir="ltr">a new object</span></td><td><span class="ar" lang="ar" dir="rtl">كائن موجود</span><span class="en" lang="en" dir="ltr">an existing object</span></td></tr><tr><td><span class="ar" lang="ar" dir="rtl">مثال</span><span class="en" lang="en" dir="ltr">Example</span></td><td dir="rtl"><code dir="ltr">Fixed b(a);</code> أو <code dir="ltr">Fixed b = a;</code></td><td dir="ltr"><code dir="ltr">b = a;</code></td></tr><tr><td><span class="ar" lang="ar" dir="rtl">يعيد</span><span class="en" lang="en" dir="ltr">Returns</span></td><td><span class="ar" lang="ar" dir="rtl">لا شيء (مُنشئ)</span><span class="en" lang="en" dir="ltr">nothing (a constructor)</span></td><td dir="ltr"><code dir="ltr">Fixed&amp;</code></td></tr><tr><td><span class="ar" lang="ar" dir="rtl">يحتاج فحص الذات</span><span class="en" lang="en" dir="ltr">Self-check needed</span></td><td><span class="ar" lang="ar" dir="rtl">لا</span><span class="en" lang="en" dir="ltr">no</span></td><td><span class="ar" lang="ar" dir="rtl">نعم</span><span class="en" lang="en" dir="ltr">yes</span></td></tr></tbody></table></div><h3 id="ocf-3"><span class="ar" lang="ar" dir="rtl">الإسناد الذاتي</span><span class="en" lang="en" dir="ltr">Self-assignment</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">الإسناد الذاتي هو أن يُسند كائن إلى نفسه: <code dir="ltr">obj = obj;</code>. نادراً ما يُكتب مباشرة، لكنه يحدث بسهولة عبر المراجع والمؤشرات، مثل <code dir="ltr">a[i] = a[j]</code> عندما يتساوى <code dir="ltr">i</code> و<code dir="ltr">j</code>.</p><p class="en" dir="ltr" lang="en">Self-assignment is assigning an object to itself: <code dir="ltr">obj = obj;</code>. You rarely write it directly, but it happens easily through references and pointers, such as <code dir="ltr">a[i] = a[j]</code> when <code dir="ltr">i</code> equals <code dir="ltr">j</code>.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed&amp; Fixed::<i class="k">operator</i>=(<i class="k">const</i> Fixed&amp; other)
+{
+    <i class="k">if</i> (<i class="k">this</i> != &amp;other)          <i class="c">// same address means same object</i>
+        <i class="k">this</i>-&gt;_raw = other._raw;
+    <i class="k">return</i> *<i class="k">this</i>;
+}</code></pre></figure><aside class="call key"><div class="tag"><span class="star"></span><span class="ar" lang="ar">مهم</span><span class="en" lang="en">Key</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">نقارن <b>العناوين</b> <code dir="ltr">this</code> و<code dir="ltr">&amp;other</code> لا القيم، لأن السؤال "هل هما نفس الكائن في الذاكرة؟" وليس "هل قيمتاهما متساويتان؟". <code dir="ltr">this</code> عنوان الكائن الحالي، و<code dir="ltr">&amp;other</code> عنوان المصدر.</p><p class="en" dir="ltr" lang="en">We compare <b>addresses</b>, <code dir="ltr">this</code> and <code dir="ltr">&amp;other</code>, not values, because the question is "are they the same object in memory?", not "are their values equal?". <code dir="ltr">this</code> is the current object's address and <code dir="ltr">&amp;other</code> the source's.</p></div></aside><h3 id="ocf-4"><span class="ar" lang="ar" dir="rtl">لماذا يهم ذلك؟ النسخ السطحي والعميق</span><span class="en" lang="en" dir="ltr">Why it matters: shallow and deep copies</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">النسخة التي يصنعها المترجم تلقائياً تنسخ كل عضو كما هو. مع <code dir="ltr">int</code> هذا ممتاز. لكن مع المؤشر تُنسخ <b>العنوان</b> فقط، فيشير الكائنان إلى نفس الذاكرة. هذا <b>نسخ سطحي</b>، ونتيجته حذف مزدوج عند الهدم.</p><p class="en" dir="ltr" lang="en">The copy the compiler writes for you copies each member as is. For an <code dir="ltr">int</code> that is perfect. For a pointer, only the <b>address</b> is copied, so both objects point to the same memory. This is a <b>shallow copy</b>, and it ends in a double delete at destruction.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="p">#include</i><i class="s"> &lt;iostream&gt;</i>
+
+<i class="k">class</i> Buffer
+{
+<i class="k">private</i>:
+    <i class="k">int</i>* _data;
+
+<i class="k">public</i>:
+    Buffer() : _data(<i class="k">new</i> <i class="k">int</i>(<i class="n">0</i>)) {}
+    Buffer(<i class="k">const</i> Buffer&amp; other) : _data(<i class="k">new</i> <i class="k">int</i>(*other._data)) {}  <i class="c">// deep copy</i>
+    Buffer&amp; <i class="k">operator</i>=(<i class="k">const</i> Buffer&amp; other)
+    {
+        <i class="k">if</i> (<i class="k">this</i> != &amp;other)
+            *_data = *other._data;        <i class="c">// copy the value, keep our own memory</i>
+        <i class="k">return</i> *<i class="k">this</i>;
+    }
+    ~Buffer() { <i class="k">delete</i> _data; }
+    <i class="k">void</i> set(<i class="k">int</i> v) { *_data = v; }
+    <i class="k">int</i> get() <i class="k">const</i> { <i class="k">return</i> *_data; }
+};
+
+<i class="k">int</i> main()
+{
+    Buffer a;
+    a.set(<i class="n">7</i>);
+    Buffer b(a);       <i class="c">// b gets its OWN int holding 7</i>
+    b.set(<i class="n">9</i>);
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; a.get() &lt;&lt; <i class="s">" "</i> &lt;&lt; b.get() &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;  <i class="c">// 7 9: independent</i>
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></figure><aside class="call tip"><div class="tag"><span class="star"></span><span class="ar" lang="ar">فكرة</span><span class="en" lang="en">Tip</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">في معامل الإسناد لصنف يحجز ذاكرة، بدون فحص الذات قد تحذف ذاكرتك القديمة ثم تحاول النسخ منها، وهي نفس الذاكرة التي حذفتها للتو. هذا هو السبب الحقيقي لفحص <code dir="ltr">this != &amp;other</code>.</p><p class="en" dir="ltr" lang="en">In the assignment operator of a class that allocates memory, without the self-check you might delete your old memory and then copy from it, which is the very memory you just deleted. That is the real reason for the <code dir="ltr">this != &amp;other</code> check.</p></div></aside><h3 id="ocf-5"><span class="ar" lang="ar" dir="rtl">الشكل القانوني الأرثوذكسي</span><span class="en" lang="en" dir="ltr">The Orthodox Canonical Form</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">هو أسلوب تقليدي في <bdi dir="ltr">C++</bdi>: أن يعرّف الصنف أربع دوال خاصة معاً، لأنها معاً تدير حياة الكائن كلها. "قانوني" تعني الشكل المعياري الموصى به، و"أرثوذكسي" تعني الأسلوب التقليدي.</p><p class="en" dir="ltr" lang="en">It is a traditional <bdi dir="ltr">C++</bdi> convention: a class defines four special functions together, because together they manage the object's whole life. "Canonical" means the standard, recommended form; "orthodox" means the traditional style.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="k">class</i> Fixed
+{
+<i class="k">public</i>:
+    Fixed();                               <i class="c">// 1. default constructor: a new object</i>
+    Fixed(<i class="k">const</i> Fixed&amp; other);             <i class="c">// 2. copy constructor: a new object from another</i>
+    Fixed&amp; <i class="k">operator</i>=(<i class="k">const</i> Fixed&amp; other);  <i class="c">// 3. copy assignment: copy into an existing object</i>
+    ~Fixed();                              <i class="c">// 4. destructor: clean up</i>
+};</code></pre></figure><aside class="call key"><div class="tag"><span class="star"></span><span class="ar" lang="ar">مهم</span><span class="en" lang="en">Key</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">في منهج 42، عندما يطلب التمرين الشكل القانوني، يجب أن تكتب الدوال الأربع بنفسك حتى لو كانت النسخة التلقائية تكفي.</p><p class="en" dir="ltr" lang="en">In the 42 curriculum, when an exercise asks for the canonical form, you must write all four functions yourself, even if the automatic versions would be enough.</p></div></aside><h3 id="ocf-6"><span class="ar" lang="ar" dir="rtl">تمرين <bdi>ex00</bdi>: <bdi>Fixed</bdi> الأول</span><span class="en" lang="en" dir="ltr">Exercise ex00: the first Fixed</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">الخطوة الأولى في التمرين: صنف بالدوال الأربع، و<code dir="ltr">getRawBits</code> و<code dir="ltr">setRawBits</code>، وكل دالة تطبع رسالة لترى بنفسك متى تُستدعى كل واحدة.</p><p class="en" dir="ltr" lang="en">The exercise's first step: a class with the four functions plus <code dir="ltr">getRawBits</code> and <code dir="ltr">setRawBits</code>, each printing a message so you can see when each one runs.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="p">#include</i><i class="s"> &lt;iostream&gt;</i>
+
+<i class="k">class</i> Fixed
+{
+<i class="k">private</i>:
+    <i class="k">int</i>              _raw;
+    <i class="k">static</i> <i class="k">const</i> <i class="k">int</i> _fractionalBits = <i class="n">8</i>;
+
+<i class="k">public</i>:
+    Fixed() : _raw(<i class="n">0</i>) { <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; <i class="s">"Default constructor called"</i> &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>; }
+    Fixed(<i class="k">const</i> Fixed&amp; other) : _raw(other._raw) { <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; <i class="s">"Copy constructor called"</i> &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>; }
+    Fixed&amp; <i class="k">operator</i>=(<i class="k">const</i> Fixed&amp; other)
+    {
+        <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; <i class="s">"Copy assignment operator called"</i> &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+        <i class="k">if</i> (<i class="k">this</i> != &amp;other)
+            _raw = other.getRawBits();
+        <i class="k">return</i> *<i class="k">this</i>;
+    }
+    ~Fixed() { <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; <i class="s">"Destructor called"</i> &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>; }
+    <i class="k">int</i> getRawBits() <i class="k">const</i> { <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; <i class="s">"getRawBits member function called"</i> &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>; <i class="k">return</i> _raw; }
+    <i class="k">void</i> setRawBits(<i class="k">int</i> <i class="k">const</i> raw) { _raw = raw; }
+};
+
+<i class="k">int</i> main()
+{
+    Fixed a;        <i class="c">// Default constructor called</i>
+    Fixed b(a);     <i class="c">// Copy constructor called</i>
+    Fixed c;        <i class="c">// Default constructor called</i>
+    c = b;          <i class="c">// Copy assignment operator called + getRawBits</i>
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; a.getRawBits() &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+    <i class="k">return</i> <i class="n">0</i>;       <i class="c">// Destructor called x3 (c, b, a)</i>
+}</code></pre></figure><section class="sum"><h4><span class="ar" lang="ar">الخلاصة</span><span class="en" lang="en">Summary</span></h4><div class="bi stars"><ul class="ar" dir="rtl" lang="ar"><li>مُنشئ النسخ ينشئ كائناً جديداً من موجود، وتوقيعه <code dir="ltr">T(const T&amp;)</code></li><li><code dir="ltr">T b = a;</code> إنشاء وليس إسناداً</li><li>التمرير والإرجاع بالقيمة يستدعيان مُنشئ النسخ</li><li>معامل الإسناد ينسخ إلى كائن موجود ويعيد <code dir="ltr">*this</code></li><li>فحص الذات بمقارنة العناوين <code dir="ltr">this != &amp;other</code></li><li>النسخ التلقائي سطحي، والمؤشرات تحتاج نسخاً عميقاً</li><li>الشكل القانوني = الدوال الأربع معاً</li></ul><ul class="en" dir="ltr" lang="en"><li>The copy constructor builds a new object from an existing one, signature <code dir="ltr">T(const T&amp;)</code></li><li><code dir="ltr">T b = a;</code> is construction, not assignment</li><li>Passing and returning by value call the copy constructor</li><li>The assignment operator copies into an existing object and returns <code dir="ltr">*this</code></li><li>Self-check by comparing addresses, <code dir="ltr">this != &amp;other</code></li><li>The automatic copy is shallow; pointers need a deep copy</li><li>Canonical form = the four functions together</li></ul></div></section><div class="ex"><div class="qh"><span class="ar" lang="ar">تمرين</span><span class="en" lang="en">Exercise</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">أي دالة تُستدعى في كل سطر؟ <code dir="ltr">Fixed a; Fixed b = a; Fixed c(a); c = b; Fixed d = Fixed();</code></p><p class="en" dir="ltr" lang="en">Which function runs on each line? <code dir="ltr">Fixed a; Fixed b = a; Fixed c(a); c = b; Fixed d = Fixed();</code></p></div><details><summary><span class="ar" lang="ar">عرض الحل</span><span class="en" lang="en">Show answer</span></summary><div class="bi "><p class="ar" dir="rtl" lang="ar"><code dir="ltr">a</code>: الافتراضي. <code dir="ltr">b</code> و<code dir="ltr">c</code>: مُنشئ النسخ. <code dir="ltr">c = b</code>: معامل الإسناد. <code dir="ltr">d</code>: الافتراضي، لأن المترجم يحذف النسخة المؤقتة غالباً (<bdi>copy elision</bdi>)، فقد لا ترى رسالة النسخ هنا.</p><p class="en" dir="ltr" lang="en"><code dir="ltr">a</code>: default. <code dir="ltr">b</code> and <code dir="ltr">c</code>: copy constructor. <code dir="ltr">c = b</code>: copy assignment. <code dir="ltr">d</code>: default, because the compiler usually removes the temporary copy (copy elision), so you may not see a copy message here.</p></div></details></div>
+<nav class="pn"><a href="#intro" class="prev"><small><span class="ar" lang="ar">السابق</span><span class="en" lang="en">Previous</span></small><span class="ar" lang="ar">كيف تقرأ C02</span><span class="en" lang="en">How to read C02</span></a><a href="#overloading" class="next"><small><span class="ar" lang="ar">التالي</span><span class="en" lang="en">Next</span></small><span class="ar" lang="ar">تحميل المعاملات</span><span class="en" lang="en">Operator overloading</span></a></nav></article>
+<article class="ch" id="overloading">
+<header class="chh"><div class="badge"><svg class="nstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61.8 37.6 97.6 38.2 69.1 59.8 79.4 94 50 73.6 20.6 94 30.9 59.8 2.4 38.2 38.2 37.6Z"/></svg><b>2</b></div>
+<h2><span class="ar" lang="ar" dir="rtl">تحميل المعاملات</span><span class="en" lang="en" dir="ltr">Operator overloading</span></h2></header>
+<div class="bi lead"><p class="ar" dir="rtl" lang="ar">تحميل المعاملات يعني أن نحدد ماذا تفعل علامة مثل <code dir="ltr">+</code> أو <code dir="ltr">&lt;</code> أو <code dir="ltr">&lt;&lt;</code> عندما تُستخدم مع كائنات صنفنا. بعده تكتب <code dir="ltr">a + b</code> مع كائنات <code dir="ltr">Fixed</code> كما تكتبها مع الأعداد.</p><p class="en" dir="ltr" lang="en">Operator overloading means defining what a sign like <code dir="ltr">+</code>, <code dir="ltr">&lt;</code> or <code dir="ltr">&lt;&lt;</code> does when used with objects of our class. After that you write <code dir="ltr">a + b</code> with <code dir="ltr">Fixed</code> objects just as you do with numbers.</p></div>
+<nav class="inch"><div class="inh"><span class="ar" lang="ar">في هذا الفصل</span><span class="en" lang="en">In this chapter</span></div><ol><li><a href="#overloading-1"><span class="ar" lang="ar">الفكرة: المعامل دالة باسم خاص</span><span class="en" lang="en">The idea: an operator is a function with a special name</span></a></li><li><a href="#overloading-2"><span class="ar" lang="ar">القواعد</span><span class="en" lang="en">The rules</span></a></li><li><a href="#overloading-3"><span class="ar" lang="ar">دالة عضو</span><span class="en" lang="en">As a member function</span></a></li><li><a href="#overloading-4"><span class="ar" lang="ar">دالة غير عضو: <bdi>operator</bdi>&lt;&lt;</span><span class="en" lang="en">As a non-member: operator&lt;&lt;</span></a></li></ol></nav>
+<h3 id="overloading-1"><span class="ar" lang="ar" dir="rtl">الفكرة: المعامل دالة باسم خاص</span><span class="en" lang="en" dir="ltr">The idea: an operator is a function with a special name</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">المعامل المحمّل دالة عادية اسمها <code dir="ltr">operator</code> متبوعاً بالعلامة. اقرأ <code dir="ltr">operator+</code> هكذا: "علامة + بعد تحميلها". عندما تكتب <code dir="ltr">a + b</code> يحوّلها المترجم إلى استدعاء دالة.</p><p class="en" dir="ltr" lang="en">An overloaded operator is an ordinary function named <code dir="ltr">operator</code> followed by the sign. Read <code dir="ltr">operator+</code> as "the overloaded + sign". When you write <code dir="ltr">a + b</code>, the compiler turns it into a function call.</p></div><div class="scroll tbl"><table><thead><tr><th><span class="ar" lang="ar" dir="rtl">ما تكتبه</span><span class="en" lang="en" dir="ltr">What you write</span></th><th><span class="ar" lang="ar" dir="rtl">ما يستدعيه المترجم (عضو)</span><span class="en" lang="en" dir="ltr">What the compiler calls (member)</span></th></tr></thead><tbody><tr><td dir="ltr"><code dir="ltr">a + b</code></td><td dir="ltr"><code dir="ltr">a.operator+(b)</code></td></tr><tr><td dir="ltr"><code dir="ltr">a &lt; b</code></td><td dir="ltr"><code dir="ltr">a.operator&lt;(b)</code></td></tr><tr><td dir="ltr"><code dir="ltr">a = b</code></td><td dir="ltr"><code dir="ltr">a.operator=(b)</code></td></tr><tr><td dir="ltr"><code dir="ltr">++a</code></td><td dir="ltr"><code dir="ltr">a.operator++()</code></td></tr><tr><td dir="ltr"><code dir="ltr">a++</code></td><td dir="ltr"><code dir="ltr">a.operator++(0)</code></td></tr><tr><td dir="ltr"><code dir="ltr">std::cout &lt;&lt; a</code></td><td dir="rtl"><code dir="ltr">operator&lt;&lt;(std::cout, a)</code> (غير عضو / <bdi>non-member</bdi>)</td></tr></tbody></table></div><h3 id="overloading-2"><span class="ar" lang="ar" dir="rtl">القواعد</span><span class="en" lang="en" dir="ltr">The rules</span></h3><div class="bi list"><ul class="ar" dir="rtl" lang="ar"><li>تستطيع تحميل المعاملات الموجودة فقط، ولا تستطيع اختراع معامل جديد مثل <code dir="ltr">**</code></li><li>لا تتغير الأولوية ولا عدد المعاملات: <code dir="ltr">*</code> تبقى أقوى من <code dir="ltr">+</code></li><li>يجب أن يكون أحد الطرفين على الأقل من صنفك، فلا يمكن تغيير معنى <code dir="ltr">1 + 2</code></li><li>بعض المعاملات لا تُحمَّل أبداً: <code dir="ltr">::</code> و<code dir="ltr">.</code> و<code dir="ltr">.*</code> و<code dir="ltr">?:</code> و<code dir="ltr">sizeof</code></li></ul><ul class="en" dir="ltr" lang="en"><li>You can only overload existing operators; you cannot invent a new one like <code dir="ltr">**</code></li><li>Precedence and operand count never change: <code dir="ltr">*</code> still binds tighter than <code dir="ltr">+</code></li><li>At least one side must be your class, so you cannot change what <code dir="ltr">1 + 2</code> means</li><li>Some operators can never be overloaded: <code dir="ltr">::</code>, <code dir="ltr">.</code>, <code dir="ltr">.*</code>, <code dir="ltr">?:</code> and <code dir="ltr">sizeof</code></li></ul></div><aside class="call tip"><div class="tag"><span class="star"></span><span class="ar" lang="ar">فكرة</span><span class="en" lang="en">Tip</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">اجعل المعنى طبيعياً: <code dir="ltr">+</code> يجمع ولا يغيّر الطرفين، و<code dir="ltr">==</code> يقارن فقط. التحميل الذي يفاجئ القارئ يجعل الكود أصعب لا أسهل.</p><p class="en" dir="ltr" lang="en">Keep the meaning natural: <code dir="ltr">+</code> adds and changes neither side, and <code dir="ltr">==</code> only compares. Overloading that surprises the reader makes code harder, not easier.</p></div></aside><h3 id="overloading-3"><span class="ar" lang="ar" dir="rtl">دالة عضو</span><span class="en" lang="en" dir="ltr">As a member function</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">عندما يكون الطرف <b>الأيسر</b> كائناً من صنفك، نكتب المعامل كدالة عضو. الطرف الأيسر يصبح <code dir="ltr">*this</code>، والطرف الأيمن يأتي كمعامل.</p><p class="en" dir="ltr" lang="en">When the <b>left</b> side is an object of your class, write the operator as a member function. The left side becomes <code dir="ltr">*this</code>, and the right side arrives as the parameter.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="k">class</i> Number
+{
+<i class="k">private</i>:
+    <i class="k">int</i> _v;
+<i class="k">public</i>:
+    Number(<i class="k">int</i> v) : _v(v) {}
+    Number <i class="k">operator</i>+(<i class="k">const</i> Number&amp; other) <i class="k">const</i>   <i class="c">// left side = *this</i>
+    {
+        <i class="k">return</i> Number(_v + other._v);             <i class="c">// a new object; neither side changes</i>
+    }
+    <i class="k">int</i> value() <i class="k">const</i> { <i class="k">return</i> _v; }
+};
+
+<i class="c">// Number c = a + b;   -&gt;   Number c = a.operator+(b);</i></code></pre></figure><aside class="call ref"><div class="tag"><span class="star"></span><span class="ar" lang="ar">سبق في <bdi>C00</bdi></span><span class="en" lang="en">Already in C00</span></div><a class="refl" href="https://claude.ai/artifact/MU1vPyxJZFyfEfDfCTLHKb#constfn"><span class="ar" lang="ar"><bdi>C00</bdi> · الفصل 11: الدوال الثابتة (const)</span><span class="en" lang="en" dir="ltr">C00 · Chapter 11: Const member functions</span></a><div class="bi "><p class="ar" dir="rtl" lang="ar"><code dir="ltr">const</code> بعد المعاملات يعني أن الدالة لا تغيّر الكائن، وهذا ما يسمح باستخدام المعامل مع كائنات ثابتة.</p><p class="en" dir="ltr" lang="en"><code dir="ltr">const</code> after the parameters means the function does not change the object, which lets the operator work with const objects.</p></div></aside><h3 id="overloading-4"><span class="ar" lang="ar" dir="rtl">دالة غير عضو: <bdi>operator</bdi>&lt;&lt;</span><span class="en" lang="en" dir="ltr">As a non-member: operator&lt;&lt;</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">نريد أن نكتب <code dir="ltr">std::cout &lt;&lt; a</code>. الطرف الأيسر هنا <code dir="ltr">std::cout</code> من نوع <code dir="ltr">std::ostream</code>، وليس من صنفنا، ولا نستطيع إضافة دوال إلى <code dir="ltr">std::ostream</code>. لذلك نكتب <code dir="ltr">operator&lt;&lt;</code> <b>دالة غير عضو</b> تأخذ الطرفين معاً.</p><p class="en" dir="ltr" lang="en">We want to write <code dir="ltr">std::cout &lt;&lt; a</code>. The left side here is <code dir="ltr">std::cout</code>, of type <code dir="ltr">std::ostream</code>, not our class, and we cannot add functions to <code dir="ltr">std::ostream</code>. So we write <code dir="ltr">operator&lt;&lt;</code> as a <b>non-member function</b> that takes both sides.</p></div><aside class="call ref"><div class="tag"><span class="star"></span><span class="ar" lang="ar">سبق في <bdi>C01</bdi></span><span class="en" lang="en">Already in C01</span></div><a class="refl" href="https://claude.ai/artifact/Rocje6ZjYH6kEGzWtrAiVc#objects"><span class="ar" lang="ar"><bdi>C01</bdi> · الفصل 1: الكائن والوصول إليه</span><span class="en" lang="en" dir="ltr">C01 · Chapter 1: Objects and access</span></a><div class="bi "><p class="ar" dir="rtl" lang="ar">الدالة غير العضو لا تنتمي لصنف وترى الأعضاء العامة فقط، لذلك نطبع عبر دالة عامة مثل <code dir="ltr">toFloat()</code>.</p><p class="en" dir="ltr" lang="en">A non-member function belongs to no class and sees only public members, so we print through a public function such as <code dir="ltr">toFloat()</code>.</p></div></aside><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="t">std</i>::ostream&amp; <i class="k">operator</i>&lt;&lt;(<i class="t">std</i>::ostream&amp; out, <i class="k">const</i> Fixed&amp; fixed)
+{
+    out &lt;&lt; fixed.toFloat();
+    <i class="k">return</i> out;          <i class="c">// give the stream back</i>
+}
+
+<i class="c">// std::cout &lt;&lt; a &lt;&lt; b &lt;&lt; std::endl;</i>
+<i class="c">//   -&gt;  operator&lt;&lt;(operator&lt;&lt;(std::cout, a), b) &lt;&lt; std::endl;</i></code></pre></figure><div class="bi list"><ul class="ar" dir="rtl" lang="ar"><li><code dir="ltr">std::ostream&amp; out</code>: القناة التي نكتب فيها (<code dir="ltr">cout</code> أو ملف أو <code dir="ltr">cerr</code>)</li><li><code dir="ltr">const Fixed&amp; fixed</code>: الكائن المراد طباعته، بلا نسخ ولا تعديل</li><li>إرجاع <code dir="ltr">std::ostream&amp;</code> يسمح بالتسلسل <code dir="ltr">std::cout &lt;&lt; a &lt;&lt; b</code>، لأن ناتج الطباعة الأولى هو القناة نفسها</li></ul><ul class="en" dir="ltr" lang="en"><li><code dir="ltr">std::ostream&amp; out</code>: the stream we write to (<code dir="ltr">cout</code>, a file or <code dir="ltr">cerr</code>)</li><li><code dir="ltr">const Fixed&amp; fixed</code>: the object to print, with no copy and no change</li><li>Returning <code dir="ltr">std::ostream&amp;</code> allows chaining <code dir="ltr">std::cout &lt;&lt; a &lt;&lt; b</code>, because the first print gives back the stream itself</li></ul></div><aside class="call warn"><div class="tag"><span class="star"></span><span class="ar" lang="ar">تحذير</span><span class="en" lang="en">Warning</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">يُعلن عن <code dir="ltr">operator&lt;&lt;</code> في ملف <code dir="ltr">.hpp</code> <b>خارج</b> الصنف، ويُعرّف في ملف <code dir="ltr">.cpp</code> بدون <code dir="ltr">Fixed::</code>، لأنه ليس عضواً.</p><p class="en" dir="ltr" lang="en"><code dir="ltr">operator&lt;&lt;</code> is declared in the <code dir="ltr">.hpp</code> <b>outside</b> the class and defined in the <code dir="ltr">.cpp</code> without <code dir="ltr">Fixed::</code>, because it is not a member.</p></div></aside><div class="scroll tbl"><table><thead><tr><th dir="ltr"></th><th><span class="ar" lang="ar" dir="rtl">عضو</span><span class="en" lang="en" dir="ltr">Member</span></th><th><span class="ar" lang="ar" dir="rtl">غير عضو</span><span class="en" lang="en" dir="ltr">Non-member</span></th></tr></thead><tbody><tr><td><span class="ar" lang="ar" dir="rtl">متى</span><span class="en" lang="en" dir="ltr">When</span></td><td><span class="ar" lang="ar" dir="rtl">الطرف الأيسر من صنفك</span><span class="en" lang="en" dir="ltr">left side is your class</span></td><td><span class="ar" lang="ar" dir="rtl">الطرف الأيسر ليس من صنفك</span><span class="en" lang="en" dir="ltr">left side is not your class</span></td></tr><tr><td><span class="ar" lang="ar" dir="rtl">عدد المعاملات</span><span class="en" lang="en" dir="ltr">Parameters</span></td><td><span class="ar" lang="ar" dir="rtl">واحد (الأيمن)</span><span class="en" lang="en" dir="ltr">one (the right side)</span></td><td><span class="ar" lang="ar" dir="rtl">اثنان</span><span class="en" lang="en" dir="ltr">two</span></td></tr><tr><td><span class="ar" lang="ar" dir="rtl">الطرف الأيسر</span><span class="en" lang="en" dir="ltr">Left side</span></td><td dir="ltr"><code dir="ltr">*this</code></td><td><span class="ar" lang="ar" dir="rtl">المعامل الأول</span><span class="en" lang="en" dir="ltr">first parameter</span></td></tr><tr><td><span class="ar" lang="ar" dir="rtl">أمثلة</span><span class="en" lang="en" dir="ltr">Examples</span></td><td dir="ltr"><code dir="ltr">+ - * / &lt; == = ++</code></td><td><span class="ar" lang="ar" dir="rtl"><code dir="ltr">&lt;&lt;</code> و <code dir="ltr">&gt;&gt;</code> مع القنوات</span><span class="en" lang="en" dir="ltr">with streams</span></td></tr></tbody></table></div><section class="sum"><h4><span class="ar" lang="ar">الخلاصة</span><span class="en" lang="en">Summary</span></h4><div class="bi stars"><ul class="ar" dir="rtl" lang="ar"><li>المعامل المحمّل دالة اسمها <code dir="ltr">operator</code> + العلامة</li><li><code dir="ltr">a + b</code> تصبح <code dir="ltr">a.operator+(b)</code></li><li>لا معاملات جديدة ولا تغيير في الأولوية، وبعضها لا يُحمّل</li><li>عضو عندما يكون الطرف الأيسر من صنفك</li><li><code dir="ltr">operator&lt;&lt;</code> غير عضو لأن الطرف الأيسر <code dir="ltr">std::ostream</code></li><li>إرجاع <code dir="ltr">std::ostream&amp;</code> يسمح بالتسلسل</li></ul><ul class="en" dir="ltr" lang="en"><li>An overloaded operator is a function named <code dir="ltr">operator</code> + the sign</li><li><code dir="ltr">a + b</code> becomes <code dir="ltr">a.operator+(b)</code></li><li>No new operators, no precedence changes, and some cannot be overloaded</li><li>A member when the left side is your class</li><li><code dir="ltr">operator&lt;&lt;</code> is a non-member because the left side is <code dir="ltr">std::ostream</code></li><li>Returning <code dir="ltr">std::ostream&amp;</code> enables chaining</li></ul></div></section><div class="ex"><div class="qh"><span class="ar" lang="ar">تمرين</span><span class="en" lang="en">Exercise</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">لماذا لا يمكن كتابة <code dir="ltr">operator&lt;&lt;</code> للطباعة كدالة عضو في <code dir="ltr">Fixed</code>؟</p><p class="en" dir="ltr" lang="en">Why can't the printing <code dir="ltr">operator&lt;&lt;</code> be a member function of <code dir="ltr">Fixed</code>?</p></div><details><summary><span class="ar" lang="ar">عرض الحل</span><span class="en" lang="en">Show answer</span></summary><div class="bi "><p class="ar" dir="rtl" lang="ar">لأن الدالة العضو تجعل الطرف الأيسر <code dir="ltr">*this</code> من نوع <code dir="ltr">Fixed</code>، فتصبح الصيغة <code dir="ltr">a &lt;&lt; std::cout</code>. نحن نريد <code dir="ltr">std::cout &lt;&lt; a</code>، والطرف الأيسر فيها <code dir="ltr">std::ostream</code>.</p><p class="en" dir="ltr" lang="en">Because a member function makes the left side <code dir="ltr">*this</code>, of type <code dir="ltr">Fixed</code>, so the syntax becomes <code dir="ltr">a &lt;&lt; std::cout</code>. We want <code dir="ltr">std::cout &lt;&lt; a</code>, whose left side is a <code dir="ltr">std::ostream</code>.</p></div></details></div>
+<nav class="pn"><a href="#ocf" class="prev"><small><span class="ar" lang="ar">السابق</span><span class="en" lang="en">Previous</span></small><span class="ar" lang="ar">النسخ والشكل القانوني</span><span class="en" lang="en">Copying and the canonical form</span></a><a href="#fixedpoint" class="next"><small><span class="ar" lang="ar">التالي</span><span class="en" lang="en">Next</span></small><span class="ar" lang="ar">الفاصلة الثابتة من الداخل</span><span class="en" lang="en">Fixed-point from the inside</span></a></nav></article>
+<div class="partband" id="part3"><span class="ar" lang="ar">الجزء 3 · الأعداد ذات الفاصلة الثابتة</span><span class="en" lang="en">Part 3 · Fixed-point numbers</span></div>
+<article class="ch" id="fixedpoint">
+<header class="chh"><div class="badge"><svg class="nstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61.8 37.6 97.6 38.2 69.1 59.8 79.4 94 50 73.6 20.6 94 30.9 59.8 2.4 38.2 38.2 37.6Z"/></svg><b>3</b></div>
+<h2><span class="ar" lang="ar" dir="rtl">الفاصلة الثابتة من الداخل</span><span class="en" lang="en" dir="ltr">Fixed-point from the inside</span></h2></header>
+<div class="bi lead"><p class="ar" dir="rtl" lang="ar">كيف نخزّن عدداً مثل 3.75 في <code dir="ltr">int</code> لا يقبل إلا أعداداً صحيحة؟ نضربه في رقم ثابت ونخزّن الناتج. هذا الفصل يشرح الفكرة، والإزاحة بالبتات، والتحويل في الاتجاهين.</p><p class="en" dir="ltr" lang="en">How do we store a number like 3.75 in an <code dir="ltr">int</code>, which holds only whole numbers? We multiply it by a fixed number and store the result. This chapter explains the idea, bit shifting, and converting both ways.</p></div>
+<nav class="inch"><div class="inh"><span class="ar" lang="ar">في هذا الفصل</span><span class="en" lang="en">In this chapter</span></div><ol><li><a href="#fixedpoint-1"><span class="ar" lang="ar">لماذا الفاصلة الثابتة؟</span><span class="en" lang="en">Why fixed-point?</span></a></li><li><a href="#fixedpoint-2"><span class="ar" lang="ar">القيمة الخام</span><span class="en" lang="en">The raw value</span></a></li><li><a href="#fixedpoint-3"><span class="ar" lang="ar">عضو <bdi>static const</bdi></span><span class="en" lang="en">A static const member</span></a></li><li><a href="#fixedpoint-4"><span class="ar" lang="ar">الإزاحة بالبتات</span><span class="en" lang="en">Bit shifting</span></a></li><li><a href="#fixedpoint-5"><span class="ar" lang="ar">من <bdi>int</bdi> إلى <bdi>Fixed</bdi></span><span class="en" lang="en">From int to Fixed</span></a></li><li><a href="#fixedpoint-6"><span class="ar" lang="ar">من <bdi>float</bdi> إلى <bdi>Fixed</bdi> مع <bdi>roundf</bdi></span><span class="en" lang="en">From float to Fixed with roundf</span></a></li><li><a href="#fixedpoint-7"><span class="ar" lang="ar"><bdi>static_cast</bdi></span><span class="en" lang="en">static_cast</span></a></li><li><a href="#fixedpoint-8"><span class="ar" lang="ar"><bdi>toFloat</bdi> : من <bdi>Fixed</bdi> إلى <bdi>float</bdi></span><span class="en" lang="en">toFloat: from Fixed to float</span></a></li><li><a href="#fixedpoint-9"><span class="ar" lang="ar"><bdi>toInt</bdi> : من <bdi>Fixed</bdi> إلى <bdi>int</bdi></span><span class="en" lang="en">toInt: from Fixed to int</span></a></li></ol></nav>
+<h3 id="fixedpoint-1"><span class="ar" lang="ar" dir="rtl">لماذا الفاصلة الثابتة؟</span><span class="en" lang="en" dir="ltr">Why fixed-point?</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">الأعداد العشرية <code dir="ltr">float</code> مرنة لكنها غير دقيقة دائماً، فمثلاً <code dir="ltr">0.1 + 0.2</code> لا تساوي <code dir="ltr">0.3</code> بالضبط. والأعداد الصحيحة دقيقة وسريعة لكنها بلا كسور. الفاصلة الثابتة تجمع الميزتين: نخزّن عدداً صحيحاً، ونتفق أن آخر 8 بتات منه تمثّل الكسر.</p><p class="en" dir="ltr" lang="en">Decimal <code dir="ltr">float</code> numbers are flexible but not always exact: <code dir="ltr">0.1 + 0.2</code> is not exactly <code dir="ltr">0.3</code>. Integers are exact and fast but have no fractions. Fixed-point combines both: we store an integer and agree that its last 8 bits represent the fraction.</p></div><div class="bi "><p class="ar" dir="rtl" lang="ar">مثال من الحياة: بدل أن تخزّن السعر 3.75 ديناراً، تخزّن 375 قرشاً. الرقم المخزّن صحيح، والكل يعرف أن آخر خانتين هما الكسر. <code dir="ltr">Fixed</code> يفعل الشيء نفسه بالنظام الثنائي: يضرب في 256 بدل 100.</p><p class="en" dir="ltr" lang="en">A real-life picture: instead of storing a price of 3.75 dinars, you store 375 qirsh. The stored number is whole, and everyone knows the last two digits are the fraction. <code dir="ltr">Fixed</code> does the same in binary: it multiplies by 256 instead of 100.</p></div><h3 id="fixedpoint-2"><span class="ar" lang="ar" dir="rtl">القيمة الخام</span><span class="en" lang="en" dir="ltr">The raw value</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">الصنف يخزّن عدداً صحيحاً واحداً اسمه <b>القيمة الخام (<bdi>raw value</bdi>)</b>. والقيمة الحقيقية التي يراها المستخدم هي القيمة الخام مقسومة على 256، أي 2 أس 8، لأن عندنا 8 بتات للكسر.</p><p class="en" dir="ltr" lang="en">The class stores a single integer called the <b>raw value</b>. The real value the user sees is the raw value divided by 256, which is 2 to the power 8, because we have 8 fractional bits.</p></div><div class="scroll tbl"><table><thead><tr><th><span class="ar" lang="ar" dir="rtl">القيمة الحقيقية</span><span class="en" lang="en" dir="ltr">Real value</span></th><th><span class="ar" lang="ar" dir="rtl">الحساب</span><span class="en" lang="en" dir="ltr">Calculation</span></th><th><span class="ar" lang="ar" dir="rtl">القيمة الخام</span><span class="en" lang="en" dir="ltr">Raw value</span></th></tr></thead><tbody><tr><td dir="ltr"><code dir="ltr">1</code></td><td dir="ltr"><code dir="ltr">1 * 256</code></td><td dir="ltr"><code dir="ltr">256</code></td></tr><tr><td dir="ltr"><code dir="ltr">5</code></td><td dir="ltr"><code dir="ltr">5 * 256</code></td><td dir="ltr"><code dir="ltr">1280</code></td></tr><tr><td dir="ltr"><code dir="ltr">3.75</code></td><td dir="ltr"><code dir="ltr">3.75 * 256</code></td><td dir="ltr"><code dir="ltr">960</code></td></tr><tr><td dir="ltr"><code dir="ltr">0.00390625</code></td><td dir="ltr"><code dir="ltr">1 / 256</code></td><td dir="ltr"><code dir="ltr">1</code></td></tr><tr><td dir="ltr"><code dir="ltr">-2.5</code></td><td dir="ltr"><code dir="ltr">-2.5 * 256</code></td><td dir="ltr"><code dir="ltr">-640</code></td></tr></tbody></table></div><aside class="call key"><div class="tag"><span class="star"></span><span class="ar" lang="ar">مهم</span><span class="en" lang="en">Key</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">أصغر خطوة يستطيع <code dir="ltr">Fixed</code> تمثيلها هي <code dir="ltr">1/256 = 0.00390625</code>. لذلك عندما تزيد القيمة الخام بواحد (<code dir="ltr">++a</code>) تزيد القيمة الحقيقية بـ 0.00390625، وهذا الرقم يظهر في مخرجات التمرين.</p><p class="en" dir="ltr" lang="en">The smallest step <code dir="ltr">Fixed</code> can represent is 1/256 = 0.00390625. So when the raw value goes up by one (<code dir="ltr">++a</code>), the real value goes up by 0.00390625, and that number appears in the exercise output.</p></div></aside><h3 id="fixedpoint-3"><span class="ar" lang="ar" dir="rtl">عضو <bdi>static const</bdi></span><span class="en" lang="en" dir="ltr">A static const member</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">عدد بتات الكسر واحد لكل كائنات <code dir="ltr">Fixed</code> ولا يتغير أبداً. لذلك نجعله <code dir="ltr">static</code> (نسخة واحدة للصنف كله) و<code dir="ltr">const</code> (لا يتغير). في <bdi dir="ltr">C++98</bdi> يجوز تهيئة عضو <code dir="ltr">static const</code> من نوع عدد صحيح داخل الصنف مباشرة.</p><p class="en" dir="ltr" lang="en">The number of fractional bits is the same for every <code dir="ltr">Fixed</code> and never changes. So we make it <code dir="ltr">static</code> (one copy for the whole class) and <code dir="ltr">const</code> (never changes). In <bdi dir="ltr">C++98</bdi>, a <code dir="ltr">static const</code> integer member may be initialised directly inside the class.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="k">class</i> Fixed
+{
+<i class="k">private</i>:
+    <i class="k">int</i>              _raw;
+    <i class="k">static</i> <i class="k">const</i> <i class="k">int</i> _fractionalBits = <i class="n">8</i>;   <i class="c">// shared by all, can never change</i>
+};</code></pre></figure><aside class="call ref"><div class="tag"><span class="star"></span><span class="ar" lang="ar">سبق في <bdi>C00</bdi></span><span class="en" lang="en">Already in C00</span></div><a class="refl" href="https://claude.ai/artifact/MU1vPyxJZFyfEfDfCTLHKb#staticattr"><span class="ar" lang="ar"><bdi>C00</bdi> · الفصل 12: الأعضاء الثابتة (static)</span><span class="en" lang="en" dir="ltr">C00 · Chapter 12: Static attributes</span></a><div class="bi "><p class="ar" dir="rtl" lang="ar">العضو <code dir="ltr">static</code> يخص الصنف وله نسخة واحدة، ويحتاج عادةً تعريفاً خارج الصنف. الاستثناء: <code dir="ltr">static const</code> من نوع عدد صحيح يُهيّأ داخل الصنف.</p><p class="en" dir="ltr" lang="en">A <code dir="ltr">static</code> member belongs to the class and has one copy, and usually needs a definition outside the class. The exception: an integer <code dir="ltr">static const</code> is initialised inside the class.</p></div></aside><h3 id="fixedpoint-4"><span class="ar" lang="ar" dir="rtl">الإزاحة بالبتات</span><span class="en" lang="en" dir="ltr">Bit shifting</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">الإزاحة لليسار <code dir="ltr">&lt;&lt;</code> تحرّك كل البتات خانات إلى اليسار، فتضرب العدد في 2 أس عدد الخانات. والإزاحة لليمين <code dir="ltr">&gt;&gt;</code> تحرّكها لليمين، فتقسم على 2 أس عدد الخانات وتحذف الباقي.</p><p class="en" dir="ltr" lang="en">A left shift <code dir="ltr">&lt;&lt;</code> moves every bit some places to the left, multiplying the number by 2 to the power of that count. A right shift <code dir="ltr">&gt;&gt;</code> moves them right, dividing by 2 to the power of the count and dropping the remainder.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">Output</span><button type="button" class="copy">Copy</button></figcaption><pre><code>5 &lt;&lt; 8                                  1280 &gt;&gt; 8
+        0000 0101                       0101 0000 0000
+  -&gt;    0101 0000 0000   = 1280   -&gt;            0101   = 5
+       (five x 256)                     (1280 / 256)</code></pre></figure><div class="scroll tbl"><table><thead><tr><th><span class="ar" lang="ar" dir="rtl">التعبير</span><span class="en" lang="en" dir="ltr">Expression</span></th><th><span class="ar" lang="ar" dir="rtl">يساوي</span><span class="en" lang="en" dir="ltr">Equals</span></th><th><span class="ar" lang="ar" dir="rtl">النتيجة</span><span class="en" lang="en" dir="ltr">Result</span></th></tr></thead><tbody><tr><td dir="ltr"><code dir="ltr">5 &lt;&lt; 8</code></td><td dir="ltr"><code dir="ltr">5 * 256</code></td><td dir="ltr"><code dir="ltr">1280</code></td></tr><tr><td dir="ltr"><code dir="ltr">1280 &gt;&gt; 8</code></td><td dir="ltr"><code dir="ltr">1280 / 256</code></td><td dir="ltr"><code dir="ltr">5</code></td></tr><tr><td dir="ltr"><code dir="ltr">960 &gt;&gt; 8</code></td><td dir="rtl"><code dir="ltr">960 / 256 = 3.75</code>، والكسر يُحذف / <bdi>fraction dropped</bdi></td><td dir="ltr"><code dir="ltr">3</code></td></tr><tr><td dir="ltr"><code dir="ltr">1 &lt;&lt; 8</code></td><td><span class="ar" lang="ar" dir="rtl">2 أس 8</span><span class="en" lang="en" dir="ltr">2 to the 8th</span></td><td dir="ltr"><code dir="ltr">256</code></td></tr></tbody></table></div><aside class="call warn"><div class="tag"><span class="star"></span><span class="ar" lang="ar">تحذير</span><span class="en" lang="en">Warning</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">هذه <code dir="ltr">&lt;&lt;</code> و<code dir="ltr">&gt;&gt;</code> على <b>الأعداد</b> تعني الإزاحة، وهي غير <code dir="ltr">&lt;&lt;</code> و<code dir="ltr">&gt;&gt;</code> مع القنوات <code dir="ltr">std::cout</code>. نفس العلامة لكن معنى مختلف، وهذا بالضبط مثال على تحميل المعاملات.</p><p class="en" dir="ltr" lang="en">These <code dir="ltr">&lt;&lt;</code> and <code dir="ltr">&gt;&gt;</code> on <b>numbers</b> mean shifting; they are not the <code dir="ltr">&lt;&lt;</code> and <code dir="ltr">&gt;&gt;</code> used with streams like <code dir="ltr">std::cout</code>. Same sign, different meaning, which is exactly an example of operator overloading.</p></div></aside><h3 id="fixedpoint-5"><span class="ar" lang="ar" dir="rtl">من <bdi>int</bdi> إلى <bdi>Fixed</bdi></span><span class="en" lang="en" dir="ltr">From int to Fixed</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">هذا <b>مُنشئ تحويل</b>: يصنع كائن <code dir="ltr">Fixed</code> من قيمة من نوع آخر. نضرب العدد في 256 لنحصل على القيمة الخام.</p><p class="en" dir="ltr" lang="en">This is a <b>conversion constructor</b>: it builds a <code dir="ltr">Fixed</code> object from a value of another type. We multiply the number by 256 to get the raw value.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed::Fixed(<i class="k">const</i> <i class="k">int</i> value) : _raw(value * (<i class="n">1</i> &lt;&lt; _fractionalBits))
+{
+}
+<i class="c">// Fixed a(5);   -&gt;   _raw = 5 * 256 = 1280</i></code></pre></figure><aside class="call fix"><div class="tag"><span class="star"></span><span class="ar" lang="ar">تصحيح</span><span class="en" lang="en">Correction</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">الملاحظات تستخدم <code dir="ltr">value &lt;&lt; _fractionalBits</code>. هذا يعمل مع الأعداد الموجبة، لكن إزاحة عدد <b>سالب</b> لليسار سلوك غير معرّف في <bdi dir="ltr">C++98</bdi>. الضرب <code dir="ltr">value * (1 &lt;&lt; _fractionalBits)</code> يعطي نفس النتيجة ويعمل مع السالب بأمان.</p><p class="en" dir="ltr" lang="en">The notes use <code dir="ltr">value &lt;&lt; _fractionalBits</code>. That works for positive numbers, but left-shifting a <b>negative</b> number is undefined behaviour in <bdi dir="ltr">C++98</bdi>. Multiplying, <code dir="ltr">value * (1 &lt;&lt; _fractionalBits)</code>, gives the same result and is safe for negatives.</p></div></aside><h3 id="fixedpoint-6"><span class="ar" lang="ar" dir="rtl">من <bdi>float</bdi> إلى <bdi>Fixed</bdi> مع <bdi>roundf</bdi></span><span class="en" lang="en" dir="ltr">From float to Fixed with roundf</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">نضرب في 256، لكن الناتج قد يحتوي كسراً، و<code dir="ltr">_raw</code> من نوع <code dir="ltr">int</code>. نستخدم <code dir="ltr">roundf()</code> من <code dir="ltr">&lt;cmath&gt;</code> لتقريب الناتج إلى <b>أقرب</b> عدد صحيح، ثم <code dir="ltr">static_cast&lt;int&gt;</code>.</p><p class="en" dir="ltr" lang="en">We multiply by 256, but the result may have a fraction, and <code dir="ltr">_raw</code> is an <code dir="ltr">int</code>. We use <code dir="ltr">roundf()</code> from <code dir="ltr">&lt;cmath&gt;</code> to round to the <b>nearest</b> whole number, then <code dir="ltr">static_cast&lt;int&gt;</code>.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="p">#include</i><i class="s"> &lt;cmath&gt;</i>
+
+Fixed::Fixed(<i class="k">const</i> <i class="k">float</i> value)
+    : _raw(<i class="k">static_cast</i>&lt;<i class="k">int</i>&gt;(roundf(value * (<i class="n">1</i> &lt;&lt; _fractionalBits))))
+{
+}
+<i class="c">// Fixed b(3.2f);   -&gt;   3.2 * 256 = 819.2   -&gt;   roundf -&gt; 819</i></code></pre></figure><div class="scroll tbl"><table><thead><tr><th><span class="ar" lang="ar" dir="rtl">الاستدعاء</span><span class="en" lang="en" dir="ltr">Call</span></th><th><span class="ar" lang="ar" dir="rtl">النتيجة</span><span class="en" lang="en" dir="ltr">Result</span></th><th><span class="ar" lang="ar" dir="rtl">التحويل المباشر <code dir="ltr">(int)</code></span><span class="en" lang="en" dir="ltr">Plain <code dir="ltr">(int)</code> cast</span></th></tr></thead><tbody><tr><td dir="ltr"><code dir="ltr">roundf(3.2f)</code></td><td dir="ltr"><code dir="ltr">3</code></td><td dir="ltr"><code dir="ltr">3</code></td></tr><tr><td dir="ltr"><code dir="ltr">roundf(3.5f)</code></td><td dir="ltr"><code dir="ltr">4</code></td><td dir="ltr"><code dir="ltr">3</code></td></tr><tr><td dir="ltr"><code dir="ltr">roundf(3.8f)</code></td><td dir="ltr"><code dir="ltr">4</code></td><td dir="ltr"><code dir="ltr">3</code></td></tr><tr><td dir="ltr"><code dir="ltr">roundf(-2.7f)</code></td><td dir="ltr"><code dir="ltr">-3</code></td><td dir="ltr"><code dir="ltr">-2</code></td></tr><tr><td dir="ltr"><code dir="ltr">roundf(819.8f)</code></td><td dir="ltr"><code dir="ltr">820</code></td><td dir="ltr"><code dir="ltr">819</code></td></tr></tbody></table></div><aside class="call key"><div class="tag"><span class="star"></span><span class="ar" lang="ar">مهم</span><span class="en" lang="en">Key</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">التحويل <code dir="ltr">(int)</code> <b>يقطع</b> الكسر دائماً باتجاه الصفر، بينما <code dir="ltr">roundf</code> <b>تقرّب</b> إلى الأقرب. لذلك تعطي <code dir="ltr">roundf</code> تمثيلاً أدق للعدد الأصلي.</p><p class="en" dir="ltr" lang="en">The <code dir="ltr">(int)</code> cast always <b>cuts</b> the fraction toward zero, while <code dir="ltr">roundf</code> <b>rounds</b> to the nearest. So <code dir="ltr">roundf</code> gives a more accurate representation of the original number.</p></div></aside><aside class="call tip"><div class="tag"><span class="star"></span><span class="ar" lang="ar">فكرة</span><span class="en" lang="en">Tip</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar"><code dir="ltr">roundf</code> جاءت من لغة <bdi>C99</bdi>، وليست جزءاً رسمياً من <bdi dir="ltr">C++98</bdi>. لكنها تعمل مع <code dir="ltr">&lt;cmath&gt;</code> في المترجمات الشائعة، وجرّبناها فعلاً بـ <code dir="ltr">-std=c++98 -pedantic -Werror</code> ونجحت. وتمارين 42 تسمح بها صراحة.</p><p class="en" dir="ltr" lang="en"><code dir="ltr">roundf</code> comes from C99 and is not officially part of <bdi dir="ltr">C++98</bdi>. It works with <code dir="ltr">&lt;cmath&gt;</code> in common compilers, though: we tested it with <code dir="ltr">-std=c++98 -pedantic -Werror</code> and it passed. The 42 exercises allow it explicitly.</p></div></aside><h3 id="fixedpoint-7"><span class="ar" lang="ar" dir="rtl"><bdi>static_cast</bdi></span><span class="en" lang="en" dir="ltr">static_cast</span></h3><aside class="call ref"><div class="tag"><span class="star"></span><span class="ar" lang="ar">سبق في <bdi>C00</bdi></span><span class="en" lang="en">Already in C00</span></div><a class="refl" href="https://claude.ai/artifact/MU1vPyxJZFyfEfDfCTLHKb#basics"><span class="ar" lang="ar"><bdi>C00</bdi> · الفصل 1: أساسيات اللغة</span><span class="en" lang="en" dir="ltr">C00 · Chapter 1: Language basics</span></a><div class="bi "><p class="ar" dir="rtl" lang="ar"><code dir="ltr">static_cast&lt;Type&gt;(value)</code> يحوّل قيمة إلى نوع آخر بشكل صريح.</p><p class="en" dir="ltr" lang="en"><code dir="ltr">static_cast&lt;Type&gt;(value)</code> converts a value to another type explicitly.</p></div></aside><div class="bi "><p class="ar" dir="rtl" lang="ar">في <bdi dir="ltr">C++</bdi> نفضّل <code dir="ltr">static_cast&lt;float&gt;(_raw)</code> على تحويل <bdi>C</bdi> القديم <code dir="ltr">(float)_raw</code>، لأنه أوضح في القراءة وأسهل في البحث، والمترجم يرفض به التحويلات الخطيرة.</p><p class="en" dir="ltr" lang="en">In <bdi dir="ltr">C++</bdi> we prefer <code dir="ltr">static_cast&lt;float&gt;(_raw)</code> to the old C cast <code dir="ltr">(float)_raw</code>, because it is clearer to read and easier to search for, and the compiler refuses dangerous conversions with it.</p></div><div class="scroll tbl"><table><thead><tr><th dir="ltr"></th><th><span class="ar" lang="ar" dir="rtl">مُنشئ التحويل</span><span class="en" lang="en" dir="ltr">Conversion constructor</span></th><th><span class="ar" lang="ar" dir="rtl">مُنشئ النسخ</span><span class="en" lang="en" dir="ltr">Copy constructor</span></th><th dir="ltr"><code dir="ltr">static_cast</code></th></tr></thead><tbody><tr><td><span class="ar" lang="ar" dir="rtl">من</span><span class="en" lang="en" dir="ltr">From</span></td><td><span class="ar" lang="ar" dir="rtl">نوع آخر</span><span class="en" lang="en" dir="ltr">another type</span></td><td><span class="ar" lang="ar" dir="rtl">نفس الصنف</span><span class="en" lang="en" dir="ltr">the same class</span></td><td><span class="ar" lang="ar" dir="rtl">نوع</span><span class="en" lang="en" dir="ltr">a type</span></td></tr><tr><td><span class="ar" lang="ar" dir="rtl">إلى</span><span class="en" lang="en" dir="ltr">To</span></td><td><span class="ar" lang="ar" dir="rtl">كائن من الصنف</span><span class="en" lang="en" dir="ltr">a class object</span></td><td><span class="ar" lang="ar" dir="rtl">كائن جديد</span><span class="en" lang="en" dir="ltr">a new object</span></td><td><span class="ar" lang="ar" dir="rtl">نوع آخر</span><span class="en" lang="en" dir="ltr">another type</span></td></tr><tr><td><span class="ar" lang="ar" dir="rtl">مثال</span><span class="en" lang="en" dir="ltr">Example</span></td><td dir="ltr"><code dir="ltr">Fixed a(42.42f);</code></td><td dir="ltr"><code dir="ltr">Fixed b(a);</code></td><td dir="ltr"><code dir="ltr">static_cast&lt;float&gt;(x)</code></td></tr><tr><td><span class="ar" lang="ar" dir="rtl">ينشئ كائناً؟</span><span class="en" lang="en" dir="ltr">Creates an object?</span></td><td><span class="ar" lang="ar" dir="rtl">نعم</span><span class="en" lang="en" dir="ltr">yes</span></td><td><span class="ar" lang="ar" dir="rtl">نعم</span><span class="en" lang="en" dir="ltr">yes</span></td><td><span class="ar" lang="ar" dir="rtl">لا</span><span class="en" lang="en" dir="ltr">no</span></td></tr></tbody></table></div><h3 id="fixedpoint-8"><span class="ar" lang="ar" dir="rtl"><bdi>toFloat</bdi> : من <bdi>Fixed</bdi> إلى <bdi>float</bdi></span><span class="en" lang="en" dir="ltr">toFloat: from Fixed to float</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">العكس: نقسم القيمة الخام على 256. لكن يجب أولاً تحويلها إلى <code dir="ltr">float</code>، وإلا فقسمة <code dir="ltr">int</code> على <code dir="ltr">int</code> تحذف الكسر.</p><p class="en" dir="ltr" lang="en">The reverse: divide the raw value by 256. But first convert it to <code dir="ltr">float</code>, or <code dir="ltr">int</code> divided by <code dir="ltr">int</code> drops the fraction.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="k">float</i> Fixed::toFloat() <i class="k">const</i>
+{
+    <i class="k">return</i> <i class="k">static_cast</i>&lt;<i class="k">float</i>&gt;(_raw) / (<i class="n">1</i> &lt;&lt; _fractionalBits);
+}
+<i class="c">// _raw = 960   -&gt;   960.0f / 256   -&gt;   3.75</i>
+<i class="c">// without the cast: 960 / 256 = 3   (the .75 is lost)</i></code></pre></figure><h3 id="fixedpoint-9"><span class="ar" lang="ar" dir="rtl"><bdi>toInt</bdi> : من <bdi>Fixed</bdi> إلى <bdi>int</bdi></span><span class="en" lang="en" dir="ltr">toInt: from Fixed to int</span></h3><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="k">int</i> Fixed::toInt() <i class="k">const</i>
+{
+    <i class="k">return</i> _raw &gt;&gt; _fractionalBits;
+}
+<i class="c">// 1280 &gt;&gt; 8 = 5        960 &gt;&gt; 8 = 3   (3.75 -&gt; 3, the fraction is dropped)</i></code></pre></figure><aside class="call warn"><div class="tag"><span class="star"></span><span class="ar" lang="ar">تحذير</span><span class="en" lang="en">Warning</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">مع الأعداد السالبة، الإزاحة لليمين تقرّب <b>للأسفل</b> وليس نحو الصفر في المترجمات الشائعة. لذلك <code dir="ltr">Fixed(-2.5f).toInt()</code> تعطي <code dir="ltr">-3</code> وليس <code dir="ltr">-2</code>. جربناها فعلاً في مشروع الكتاب. إذا أردت القطع نحو الصفر فاستخدم <code dir="ltr">_raw / (1 &lt;&lt; _fractionalBits)</code>.</p><p class="en" dir="ltr" lang="en">With negative numbers, a right shift rounds <b>down</b>, not toward zero, in common compilers. So <code dir="ltr">Fixed(-2.5f).toInt()</code> gives <code dir="ltr">-3</code>, not <code dir="ltr">-2</code>. We checked this in the book's project. If you want truncation toward zero, use <code dir="ltr">_raw / (1 &lt;&lt; _fractionalBits)</code>.</p></div></aside><div class="bi "><p class="ar" dir="rtl" lang="ar"><code dir="ltr">toFloat</code> و<code dir="ltr">toInt</code> لا تغيّران الكائن، لذلك هما <code dir="ltr">const</code>، ويطبع <code dir="ltr">operator&lt;&lt;</code> القيمة باستخدام <code dir="ltr">toFloat()</code>.</p><p class="en" dir="ltr" lang="en"><code dir="ltr">toFloat</code> and <code dir="ltr">toInt</code> do not change the object, so they are <code dir="ltr">const</code>, and <code dir="ltr">operator&lt;&lt;</code> prints the value through <code dir="ltr">toFloat()</code>.</p></div><section class="sum"><h4><span class="ar" lang="ar">الخلاصة</span><span class="en" lang="en">Summary</span></h4><div class="bi stars"><ul class="ar" dir="rtl" lang="ar"><li>الفاصلة الثابتة تخزّن العدد العشري كعدد صحيح مضروب في 256</li><li>القيمة المخزّنة اسمها القيمة الخام، وأصغر خطوة 1/256</li><li><code dir="ltr">_fractionalBits</code> عضو <code dir="ltr">static const</code> مشترك</li><li><code dir="ltr">&lt;&lt;</code> يضرب في قوة 2 و<code dir="ltr">&gt;&gt;</code> يقسم ويحذف الكسر</li><li>من <code dir="ltr">int</code>: الضرب في 256، وهو آمن مع السالب</li><li>من <code dir="ltr">float</code>: <code dir="ltr">roundf(value * 256)</code></li><li><code dir="ltr">toFloat</code>: تحويل إلى <code dir="ltr">float</code> ثم القسمة</li><li><code dir="ltr">toInt</code>: الإزاحة لليمين، وانتبه للسالب</li></ul><ul class="en" dir="ltr" lang="en"><li>Fixed-point stores a decimal as an integer times 256</li><li>The stored number is the raw value; the smallest step is 1/256</li><li><code dir="ltr">_fractionalBits</code> is a shared <code dir="ltr">static const</code> member</li><li><code dir="ltr">&lt;&lt;</code> multiplies by a power of 2, <code dir="ltr">&gt;&gt;</code> divides and drops the fraction</li><li>From <code dir="ltr">int</code>: multiply by 256, safe for negatives</li><li>From <code dir="ltr">float</code>: <code dir="ltr">roundf(value * 256)</code></li><li><code dir="ltr">toFloat</code>: cast to <code dir="ltr">float</code>, then divide</li><li><code dir="ltr">toInt</code>: right shift; watch out for negatives</li></ul></div></section><div class="ex"><div class="qh"><span class="ar" lang="ar">تمرين</span><span class="en" lang="en">Exercise</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">ما القيمة الخام لـ <code dir="ltr">Fixed(10.1f)</code>؟ وما الذي تطبعه <code dir="ltr">toFloat()</code>؟ ولماذا لا تطبع 10.1 بالضبط؟</p><p class="en" dir="ltr" lang="en">What is the raw value of <code dir="ltr">Fixed(10.1f)</code>? What does <code dir="ltr">toFloat()</code> print, and why not exactly 10.1?</p></div><details><summary><span class="ar" lang="ar">عرض الحل</span><span class="en" lang="en">Show answer</span></summary><div class="bi "><p class="ar" dir="rtl" lang="ar"><code dir="ltr">10.1 * 256 = 2585.6</code>، و<code dir="ltr">roundf</code> تعطي 2586. ثم <code dir="ltr">2586 / 256 = 10.1016</code>. لا تظهر 10.1 بالضبط لأن أصغر خطوة هي 1/256، و10.1 تقع بين خطوتين.</p><p class="en" dir="ltr" lang="en">10.1 × 256 = 2585.6, and <code dir="ltr">roundf</code> gives 2586. Then 2586 ÷ 256 = 10.1016. It is not exactly 10.1 because the smallest step is 1/256, and 10.1 falls between two steps.</p></div></details></div>
+<nav class="pn"><a href="#overloading" class="prev"><small><span class="ar" lang="ar">السابق</span><span class="en" lang="en">Previous</span></small><span class="ar" lang="ar">تحميل المعاملات</span><span class="en" lang="en">Operator overloading</span></a><a href="#compare" class="next"><small><span class="ar" lang="ar">التالي</span><span class="en" lang="en">Next</span></small><span class="ar" lang="ar">معاملات المقارنة</span><span class="en" lang="en">Comparison operators</span></a></nav></article>
+<div class="partband" id="part4"><span class="ar" lang="ar">الجزء 4 · معاملات Fixed</span><span class="en" lang="en">Part 4 · The operators of Fixed</span></div>
+<article class="ch" id="compare">
+<header class="chh"><div class="badge"><svg class="nstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61.8 37.6 97.6 38.2 69.1 59.8 79.4 94 50 73.6 20.6 94 30.9 59.8 2.4 38.2 38.2 37.6Z"/></svg><b>4</b></div>
+<h2><span class="ar" lang="ar" dir="rtl">معاملات المقارنة</span><span class="en" lang="en" dir="ltr">Comparison operators</span></h2></header>
+<div class="bi lead"><p class="ar" dir="rtl" lang="ar">ستة معاملات تجعل <code dir="ltr">a &lt; b</code> و<code dir="ltr">a == b</code> تعمل مع كائنات <code dir="ltr">Fixed</code>. كلها تعيد <code dir="ltr">bool</code>، ولا تغيّر شيئاً، ولا تنشئ كائناً جديداً.</p><p class="en" dir="ltr" lang="en">Six operators make <code dir="ltr">a &lt; b</code> and <code dir="ltr">a == b</code> work with <code dir="ltr">Fixed</code> objects. They all return <code dir="ltr">bool</code>, change nothing, and create no new object.</p></div>
+<nav class="inch"><div class="inh"><span class="ar" lang="ar">في هذا الفصل</span><span class="en" lang="en">In this chapter</span></div><ol><li><a href="#compare-1"><span class="ar" lang="ar">الصيغة</span><span class="en" lang="en">The form</span></a></li><li><a href="#compare-2"><span class="ar" lang="ar">قارن القيم الخام مباشرة</span><span class="en" lang="en">Compare the raw values directly</span></a></li></ol></nav>
+<h3 id="compare-1"><span class="ar" lang="ar" dir="rtl">الصيغة</span><span class="en" lang="en" dir="ltr">The form</span></h3><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="k">bool</i> <i class="k">operator</i>&gt;(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+<i class="k">bool</i> <i class="k">operator</i>&lt;(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+<i class="k">bool</i> <i class="k">operator</i>&gt;=(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+<i class="k">bool</i> <i class="k">operator</i>&lt;=(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+<i class="k">bool</i> <i class="k">operator</i>==(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+<i class="k">bool</i> <i class="k">operator</i>!=(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;</code></pre></figure><div class="bi list"><ul class="ar" dir="rtl" lang="ar"><li>تعيد <code dir="ltr">bool</code>: النتيجة إما <code dir="ltr">true</code> أو <code dir="ltr">false</code></li><li>تأخذ <code dir="ltr">const Fixed&amp;</code>: بلا نسخ ولا تعديل للطرف الأيمن</li><li>الدالة <code dir="ltr">const</code>: لا تعديل للطرف الأيسر، فتعمل مع الكائنات الثابتة أيضاً</li></ul><ul class="en" dir="ltr" lang="en"><li>Returns <code dir="ltr">bool</code>: the answer is <code dir="ltr">true</code> or <code dir="ltr">false</code></li><li>Takes <code dir="ltr">const Fixed&amp;</code>: no copy and no change to the right side</li><li>The function is <code dir="ltr">const</code>: no change to the left side, so it also works with const objects</li></ul></div><h3 id="compare-2"><span class="ar" lang="ar" dir="rtl">قارن القيم الخام مباشرة</span><span class="en" lang="en" dir="ltr">Compare the raw values directly</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">كل كائنات <code dir="ltr">Fixed</code> تستخدم نفس عدد بتات الكسر، أي نفس الضرب في 256. لذلك ترتيب القيم الخام هو نفس ترتيب القيم الحقيقية: إذا كان 3.75 أكبر من 2.5، فإن 960 أكبر من 640.</p><p class="en" dir="ltr" lang="en">Every <code dir="ltr">Fixed</code> uses the same number of fractional bits, the same multiplication by 256. So the raw values are in the same order as the real values: if 3.75 is bigger than 2.5, then 960 is bigger than 640.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="k">bool</i> Fixed::<i class="k">operator</i>&lt;(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>
+{
+    <i class="k">return</i> _raw &lt; other._raw;      <i class="c">// simpler and faster than comparing toFloat()</i>
+}
+
+<i class="c">// Fixed a(2), b(3);</i>
+<i class="c">// if (a &lt; b)   -&gt;   if (a.operator&lt;(b))   -&gt;   if (512 &lt; 768)   -&gt;   true</i></code></pre></figure><aside class="call tip"><div class="tag"><span class="star"></span><span class="ar" lang="ar">فكرة</span><span class="en" lang="en">Tip</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">لماذا نستطيع قراءة <code dir="ltr">other._raw</code> وهو <code dir="ltr">private</code>؟ لأن الحماية في <bdi dir="ltr">C++</bdi> على مستوى <b>الصنف</b> لا الكائن: أي دالة عضو في <code dir="ltr">Fixed</code> ترى الأعضاء الخاصة لكل كائنات <code dir="ltr">Fixed</code>.</p><p class="en" dir="ltr" lang="en">Why can we read <code dir="ltr">other._raw</code> when it is <code dir="ltr">private</code>? Because protection in <bdi dir="ltr">C++</bdi> works per <b>class</b>, not per object: any member function of <code dir="ltr">Fixed</code> sees the private members of every <code dir="ltr">Fixed</code> object.</p></div></aside><aside class="call tip"><div class="tag"><span class="star"></span><span class="ar" lang="ar">فكرة</span><span class="en" lang="en">Tip</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">يمكنك كتابة بعض المعاملات بدلالة غيرها لتقليل التكرار، مثل <code dir="ltr">!=</code> تعيد <code dir="ltr">!(*this == other)</code>، و<code dir="ltr">&gt;=</code> تعيد <code dir="ltr">!(*this &lt; other)</code>.</p><p class="en" dir="ltr" lang="en">You can write some operators in terms of others to avoid repetition, such as <code dir="ltr">!=</code> returning <code dir="ltr">!(*this == other)</code> and <code dir="ltr">&gt;=</code> returning <code dir="ltr">!(*this &lt; other)</code>.</p></div></aside><section class="sum"><h4><span class="ar" lang="ar">الخلاصة</span><span class="en" lang="en">Summary</span></h4><div class="bi stars"><ul class="ar" dir="rtl" lang="ar"><li>ستة معاملات تعيد <code dir="ltr">bool</code></li><li>تأخذ <code dir="ltr">const Fixed&amp;</code> وهي <code dir="ltr">const</code></li><li>لا تنشئ كائناً ولا تغيّر شيئاً</li><li>مقارنة القيم الخام تكفي لأن التحجيم واحد</li><li>الدالة العضو ترى <code dir="ltr">private</code> لأي كائن من نفس الصنف</li></ul><ul class="en" dir="ltr" lang="en"><li>Six operators that return <code dir="ltr">bool</code></li><li>They take <code dir="ltr">const Fixed&amp;</code> and are <code dir="ltr">const</code></li><li>They create nothing and change nothing</li><li>Comparing raw values is enough because the scaling is the same</li><li>A member function sees <code dir="ltr">private</code> data of any object of the same class</li></ul></div></section><div class="ex"><div class="qh"><span class="ar" lang="ar">تمرين</span><span class="en" lang="en">Exercise</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">اكتب <code dir="ltr">operator==</code> و<code dir="ltr">operator!=</code> بحيث تستخدم الثانية الأولى.</p><p class="en" dir="ltr" lang="en">Write <code dir="ltr">operator==</code> and <code dir="ltr">operator!=</code> so that the second uses the first.</p></div><details><summary><span class="ar" lang="ar">عرض الحل</span><span class="en" lang="en">Show answer</span></summary><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="k">bool</i> Fixed::<i class="k">operator</i>==(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i> { <i class="k">return</i> _raw == other._raw; }
+<i class="k">bool</i> Fixed::<i class="k">operator</i>!=(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i> { <i class="k">return</i> !(*<i class="k">this</i> == other); }</code></pre></figure></details></div>
+<nav class="pn"><a href="#fixedpoint" class="prev"><small><span class="ar" lang="ar">السابق</span><span class="en" lang="en">Previous</span></small><span class="ar" lang="ar">الفاصلة الثابتة من الداخل</span><span class="en" lang="en">Fixed-point from the inside</span></a><a href="#arith" class="next"><small><span class="ar" lang="ar">التالي</span><span class="en" lang="en">Next</span></small><span class="ar" lang="ar">المعاملات الحسابية</span><span class="en" lang="en">Arithmetic operators</span></a></nav></article>
+<article class="ch" id="arith">
+<header class="chh"><div class="badge"><svg class="nstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61.8 37.6 97.6 38.2 69.1 59.8 79.4 94 50 73.6 20.6 94 30.9 59.8 2.4 38.2 38.2 37.6Z"/></svg><b>5</b></div>
+<h2><span class="ar" lang="ar" dir="rtl">المعاملات الحسابية</span><span class="en" lang="en" dir="ltr">Arithmetic operators</span></h2></header>
+<div class="bi lead"><p class="ar" dir="rtl" lang="ar"><code dir="ltr">+</code> و<code dir="ltr">-</code> و<code dir="ltr">*</code> و<code dir="ltr">/</code> لكائنات <code dir="ltr">Fixed</code>. كل واحد يعيد <b>كائناً جديداً</b> ولا يغيّر الطرفين. الجمع والطرح بسيطان، أما الضرب والقسمة فيحتاجان تصحيحاً للتحجيم.</p><p class="en" dir="ltr" lang="en"><code dir="ltr">+</code>, <code dir="ltr">-</code>, <code dir="ltr">*</code> and <code dir="ltr">/</code> for <code dir="ltr">Fixed</code> objects. Each returns a <b>new object</b> and changes neither side. Addition and subtraction are simple; multiplication and division need a scaling fix.</p></div>
+<nav class="inch"><div class="inh"><span class="ar" lang="ar">في هذا الفصل</span><span class="en" lang="en">In this chapter</span></div><ol><li><a href="#arith-1"><span class="ar" lang="ar">الصيغة</span><span class="en" lang="en">The form</span></a></li><li><a href="#arith-2"><span class="ar" lang="ar">الجمع والطرح</span><span class="en" lang="en">Addition and subtraction</span></a></li><li><a href="#arith-3"><span class="ar" lang="ar">الضرب: أزل تحجيماً واحداً</span><span class="en" lang="en">Multiplication: remove one scaling</span></a></li><li><a href="#arith-4"><span class="ar" lang="ar">القسمة: أعِد التحجيم أولاً</span><span class="en" lang="en">Division: restore the scaling first</span></a></li></ol></nav>
+<h3 id="arith-1"><span class="ar" lang="ar" dir="rtl">الصيغة</span><span class="en" lang="en" dir="ltr">The form</span></h3><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed <i class="k">operator</i>+(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+Fixed <i class="k">operator</i>-(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+Fixed <i class="k">operator</i>*(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+Fixed <i class="k">operator</i>/(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;</code></pre></figure><aside class="call key"><div class="tag"><span class="star"></span><span class="ar" lang="ar">مهم</span><span class="en" lang="en">Key</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">الإرجاع <code dir="ltr">Fixed</code> بالقيمة وليس <code dir="ltr">Fixed&amp;</code>، لأن الناتج كائن جديد يُنشأ داخل الدالة. إرجاع مرجع إلى كائن محلي يتركه معلّقاً بعد انتهاء الدالة.</p><p class="en" dir="ltr" lang="en">The return type is <code dir="ltr">Fixed</code> by value, not <code dir="ltr">Fixed&amp;</code>, because the result is a new object made inside the function. Returning a reference to a local object leaves it dangling once the function ends.</p></div></aside><h3 id="arith-2"><span class="ar" lang="ar" dir="rtl">الجمع والطرح</span><span class="en" lang="en" dir="ltr">Addition and subtraction</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">القيمتان مضروبتان في نفس الرقم 256، فنجمع القيم الخام مباشرة: <code dir="ltr">(a * 256) + (b * 256) = (a + b) * 256</code>. الناتج ما زال بنفس التحجيم الصحيح.</p><p class="en" dir="ltr" lang="en">Both values are multiplied by the same 256, so we add the raw values directly: (a × 256) + (b × 256) = (a + b) × 256. The result still has the right scaling.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed Fixed::<i class="k">operator</i>+(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>
+{
+    Fixed result;
+    result.setRawBits(_raw + other._raw);
+    <i class="k">return</i> result;
+}
+<i class="c">// 2.5 + 1.25   -&gt;   640 + 320 = 960   -&gt;   3.75</i></code></pre></figure><h3 id="arith-3"><span class="ar" lang="ar" dir="rtl">الضرب: أزل تحجيماً واحداً</span><span class="en" lang="en" dir="ltr">Multiplication: remove one scaling</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">عند ضرب القيمتين الخام: <code dir="ltr">(a * 256) * (b * 256) = (a * b) * 256 * 256</code>. صار الناتج مضروباً في 256 <b>مرتين</b>، فنقسم على 256 مرة واحدة لنعيده إلى التحجيم الصحيح.</p><p class="en" dir="ltr" lang="en">Multiplying the raw values: (a × 256) × (b × 256) = (a × b) × 256 × 256. The result is now scaled by 256 <b>twice</b>, so we divide by 256 once to bring it back.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed Fixed::<i class="k">operator</i>*(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>
+{
+    Fixed result;
+    <i class="k">long</i> product = <i class="k">static_cast</i>&lt;<i class="k">long</i>&gt;(_raw) * other._raw;   <i class="c">// wider type for the middle step</i>
+    result.setRawBits(<i class="k">static_cast</i>&lt;<i class="k">int</i>&gt;(product / (<i class="n">1</i> &lt;&lt; _fractionalBits)));
+    <i class="k">return</i> result;
+}
+<i class="c">// 2.5 * 1.25   -&gt;   640 * 320 = 204800   -&gt;   / 256 = 800   -&gt;   3.125</i></code></pre></figure><aside class="call warn"><div class="tag"><span class="star"></span><span class="ar" lang="ar">تحذير</span><span class="en" lang="en">Warning</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">ناتج الضرب الوسيط قد يتجاوز حد <code dir="ltr">int</code> (حوالي 2.1 مليار) حتى لو كانت النتيجة النهائية صغيرة. لذلك نحسبه بنوع أوسع مثل <code dir="ltr">long</code>. حل آخر أبسط لكنه أقل دقة: <code dir="ltr">Fixed(this-&gt;toFloat() * other.toFloat())</code>.</p><p class="en" dir="ltr" lang="en">The middle product can exceed the <code dir="ltr">int</code> limit (about 2.1 billion) even when the final result is small. So we compute it in a wider type such as <code dir="ltr">long</code>. A simpler but less exact alternative: <code dir="ltr">Fixed(this-&gt;toFloat() * other.toFloat())</code>.</p></div></aside><h3 id="arith-4"><span class="ar" lang="ar" dir="rtl">القسمة: أعِد التحجيم أولاً</span><span class="en" lang="en" dir="ltr">Division: restore the scaling first</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar">عند قسمة القيمتين الخام: <code dir="ltr">(a * 256) / (b * 256) = a / b</code>. <b>اختفى</b> التحجيم تماماً. لذلك نضرب البسط في 256 <b>قبل</b> القسمة، فيبقى الناتج بالتحجيم الصحيح ولا نفقد الكسر.</p><p class="en" dir="ltr" lang="en">Dividing the raw values: (a × 256) ÷ (b × 256) = a ÷ b. The scaling <b>vanishes</b> completely. So we multiply the numerator by 256 <b>before</b> dividing, which keeps the result scaled and keeps the fraction.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed Fixed::<i class="k">operator</i>/(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>
+{
+    Fixed result;
+    <i class="k">if</i> (other._raw == <i class="n">0</i>)
+    {
+        <i class="t">std</i>::<i class="t">cerr</i> &lt;&lt; <i class="s">"Error: division by zero"</i> &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+        <i class="k">return</i> result;                                   <i class="c">// 0, and the error is reported</i>
+    }
+    <i class="k">long</i> scaled = <i class="k">static_cast</i>&lt;<i class="k">long</i>&gt;(_raw) * (<i class="n">1</i> &lt;&lt; _fractionalBits);
+    result.setRawBits(<i class="k">static_cast</i>&lt;<i class="k">int</i>&gt;(scaled / other._raw));
+    <i class="k">return</i> result;
+}
+<i class="c">// 2.5 / 1.25   -&gt;   (640 * 256) / 320 = 512   -&gt;   2</i></code></pre></figure><aside class="call warn"><div class="tag"><span class="star"></span><span class="ar" lang="ar">تحذير</span><span class="en" lang="en">Warning</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">القسمة على صفر في الأعداد الصحيحة تُنهي البرنامج فوراً. افحص المقام دائماً. التمرين لا يحدد ماذا تفعل عندها، فاختر سلوكاً واضحاً مثل رسالة على <code dir="ltr">cerr</code>.</p><p class="en" dir="ltr" lang="en">Integer division by zero kills the program at once. Always check the divisor. The exercise does not say what to do then, so pick a clear behaviour such as a message on <code dir="ltr">cerr</code>.</p></div></aside><div class="scroll tbl"><table><thead><tr><th><span class="ar" lang="ar" dir="rtl">العملية</span><span class="en" lang="en" dir="ltr">Operation</span></th><th><span class="ar" lang="ar" dir="rtl">على القيم الخام</span><span class="en" lang="en" dir="ltr">On raw values</span></th><th><span class="ar" lang="ar" dir="rtl">التصحيح</span><span class="en" lang="en" dir="ltr">Fix</span></th></tr></thead><tbody><tr><td dir="ltr"><code dir="ltr">a + b</code></td><td dir="ltr"><code dir="ltr">ra + rb</code></td><td><span class="ar" lang="ar" dir="rtl">لا شيء</span><span class="en" lang="en" dir="ltr">none</span></td></tr><tr><td dir="ltr"><code dir="ltr">a - b</code></td><td dir="ltr"><code dir="ltr">ra - rb</code></td><td><span class="ar" lang="ar" dir="rtl">لا شيء</span><span class="en" lang="en" dir="ltr">none</span></td></tr><tr><td dir="ltr"><code dir="ltr">a * b</code></td><td dir="ltr"><code dir="ltr">ra * rb</code></td><td><span class="ar" lang="ar" dir="rtl">قسمة على 256 بعد الضرب</span><span class="en" lang="en" dir="ltr">divide by 256 after</span></td></tr><tr><td dir="ltr"><code dir="ltr">a / b</code></td><td dir="ltr"><code dir="ltr">ra / rb</code></td><td><span class="ar" lang="ar" dir="rtl">ضرب البسط في 256 قبل القسمة</span><span class="en" lang="en" dir="ltr">multiply the numerator by 256 first</span></td></tr></tbody></table></div><section class="sum"><h4><span class="ar" lang="ar">الخلاصة</span><span class="en" lang="en">Summary</span></h4><div class="bi stars"><ul class="ar" dir="rtl" lang="ar"><li>كل معامل حسابي يعيد <code dir="ltr">Fixed</code> جديداً بالقيمة</li><li>يأخذ <code dir="ltr">const Fixed&amp;</code> وهو <code dir="ltr">const</code></li><li>الجمع والطرح على القيم الخام مباشرة</li><li>الضرب يضاعف التحجيم، فاقسم على 256</li><li>القسمة تلغي التحجيم، فاضرب في 256 أولاً</li><li>استخدم نوعاً أوسع في الخطوة الوسيطة، وافحص القسمة على صفر</li></ul><ul class="en" dir="ltr" lang="en"><li>Every arithmetic operator returns a new <code dir="ltr">Fixed</code> by value</li><li>It takes <code dir="ltr">const Fixed&amp;</code> and is <code dir="ltr">const</code></li><li>Addition and subtraction work on raw values directly</li><li>Multiplication doubles the scaling, so divide by 256</li><li>Division cancels the scaling, so multiply by 256 first</li><li>Use a wider type for the middle step, and check division by zero</li></ul></div></section><div class="ex"><div class="qh"><span class="ar" lang="ar">تمرين</span><span class="en" lang="en">Exercise</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">احسب على الورق: القيمة الخام لـ <code dir="ltr">Fixed(5.05f) * Fixed(2)</code>.</p><p class="en" dir="ltr" lang="en">Work it out on paper: the raw value of <code dir="ltr">Fixed(5.05f) * Fixed(2)</code>.</p></div><details><summary><span class="ar" lang="ar">عرض الحل</span><span class="en" lang="en">Show answer</span></summary><div class="bi "><p class="ar" dir="rtl" lang="ar"><code dir="ltr">5.05 * 256 = 1292.8</code> فتصبح 1293، و<code dir="ltr">2 * 256 = 512</code>. الضرب: <code dir="ltr">1293 * 512 = 662016</code>، والقسمة على 256 تعطي 2586، أي <code dir="ltr">2586 / 256 = 10.1016</code>، وهي القيمة التي يطبعها التمرين للكائن <code dir="ltr">b</code>.</p><p class="en" dir="ltr" lang="en">5.05 × 256 = 1292.8, rounded to 1293. And 2 × 256 = 512. Multiply: 1293 × 512 = 662016, divided by 256 gives 2586, so 2586 ÷ 256 = 10.1016, the value the exercise prints for <code dir="ltr">b</code>.</p></div></details></div>
+<nav class="pn"><a href="#compare" class="prev"><small><span class="ar" lang="ar">السابق</span><span class="en" lang="en">Previous</span></small><span class="ar" lang="ar">معاملات المقارنة</span><span class="en" lang="en">Comparison operators</span></a><a href="#incdec" class="next"><small><span class="ar" lang="ar">التالي</span><span class="en" lang="en">Next</span></small><span class="ar" lang="ar">الزيادة والنقصان</span><span class="en" lang="en">Increment and decrement</span></a></nav></article>
+<article class="ch" id="incdec">
+<header class="chh"><div class="badge"><svg class="nstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61.8 37.6 97.6 38.2 69.1 59.8 79.4 94 50 73.6 20.6 94 30.9 59.8 2.4 38.2 38.2 37.6Z"/></svg><b>6</b></div>
+<h2><span class="ar" lang="ar" dir="rtl">الزيادة والنقصان</span><span class="en" lang="en" dir="ltr">Increment and decrement</span></h2></header>
+<div class="bi lead"><p class="ar" dir="rtl" lang="ar"><code dir="ltr">++a</code> و<code dir="ltr">a++</code> تبدوان متشابهتين، لكن الأولى تغيّر ثم تعيد الكائن نفسه، والثانية تحفظ نسخة ثم تغيّر ثم تعيد النسخة القديمة.</p><p class="en" dir="ltr" lang="en"><code dir="ltr">++a</code> and <code dir="ltr">a++</code> look alike, but the first changes and then returns the object itself, while the second saves a copy, changes, and returns the old copy.</p></div>
+<nav class="inch"><div class="inh"><span class="ar" lang="ar">في هذا الفصل</span><span class="en" lang="en">In this chapter</span></div><ol><li><a href="#incdec-1"><span class="ar" lang="ar">الصيغتان</span><span class="en" lang="en">The two forms</span></a></li><li><a href="#incdec-2"><span class="ar" lang="ar">القبلية: غيّر ثم أعِد نفسك</span><span class="en" lang="en">Prefix: change, then return yourself</span></a></li><li><a href="#incdec-3"><span class="ar" lang="ar">البعدية: احفظ، غيّر، أعِد القديم</span><span class="en" lang="en">Postfix: save, change, return the old one</span></a></li><li><a href="#incdec-4"><span class="ar" lang="ar">مخرجات التمرين خطوة بخطوة</span><span class="en" lang="en">The exercise output step by step</span></a></li></ol></nav>
+<h3 id="incdec-1"><span class="ar" lang="ar" dir="rtl">الصيغتان</span><span class="en" lang="en" dir="ltr">The two forms</span></h3><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed&amp; <i class="k">operator</i>++();      <i class="c">// prefix  ++a</i>
+Fixed  <i class="k">operator</i>++(<i class="k">int</i>);   <i class="c">// postfix a++</i>
+Fixed&amp; <i class="k">operator</i>--();      <i class="c">// prefix  --a</i>
+Fixed  <i class="k">operator</i>--(<i class="k">int</i>);   <i class="c">// postfix a--</i></code></pre></figure><aside class="call key"><div class="tag"><span class="star"></span><span class="ar" lang="ar">مهم</span><span class="en" lang="en">Key</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">المعامل <code dir="ltr">int</code> في الصيغة البعدية <b>وهمي</b>: لا اسم له ولا تُستخدم قيمته. وجوده فقط ليفرّق المترجم بين <code dir="ltr">a++</code> و<code dir="ltr">++a</code>. يستدعيه المترجم هكذا: <code dir="ltr">a.operator++(0)</code>.</p><p class="en" dir="ltr" lang="en">The <code dir="ltr">int</code> parameter in the postfix form is a <b>dummy</b>: it has no name and its value is never used. It exists only so the compiler can tell <code dir="ltr">a++</code> from <code dir="ltr">++a</code>. The compiler calls it as <code dir="ltr">a.operator++(0)</code>.</p></div></aside><h3 id="incdec-2"><span class="ar" lang="ar" dir="rtl">القبلية: غيّر ثم أعِد نفسك</span><span class="en" lang="en" dir="ltr">Prefix: change, then return yourself</span></h3><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed&amp; Fixed::<i class="k">operator</i>++()
+{
+    ++_raw;            <i class="c">// one raw step = 1/256 = 0.00390625</i>
+    <i class="k">return</i> *<i class="k">this</i>;      <i class="c">// the updated object itself, no copy</i>
+}</code></pre></figure><div class="bi "><p class="ar" dir="rtl" lang="ar">تعيد <code dir="ltr">Fixed&amp;</code> لأن الناتج هو الكائن نفسه بعد التعديل، فلا حاجة لنسخة. وهذا يسمح بكتابة <code dir="ltr">++(++a)</code> كما مع الأعداد.</p><p class="en" dir="ltr" lang="en">It returns <code dir="ltr">Fixed&amp;</code> because the result is the object itself after the change, so no copy is needed. This allows <code dir="ltr">++(++a)</code> just as with numbers.</p></div><aside class="call ref"><div class="tag"><span class="star"></span><span class="ar" lang="ar">سبق في <bdi>C01</bdi></span><span class="en" lang="en">Already in C01</span></div><a class="refl" href="https://claude.ai/artifact/Rocje6ZjYH6kEGzWtrAiVc#thisptr"><span class="ar" lang="ar"><bdi>C01</bdi> · الفصل 2: المؤشر this بعمق</span><span class="en" lang="en" dir="ltr">C01 · Chapter 2: The this pointer in depth</span></a><div class="bi "><p class="ar" dir="rtl" lang="ar">إرجاع <code dir="ltr">*this</code> بمرجع يعيد الكائن الحالي نفسه لا نسخة منه.</p><p class="en" dir="ltr" lang="en">Returning <code dir="ltr">*this</code> by reference gives back the current object itself, not a copy.</p></div></aside><h3 id="incdec-3"><span class="ar" lang="ar" dir="rtl">البعدية: احفظ، غيّر، أعِد القديم</span><span class="en" lang="en" dir="ltr">Postfix: save, change, return the old one</span></h3><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed Fixed::<i class="k">operator</i>++(<i class="k">int</i>)
+{
+    Fixed old(*<i class="k">this</i>);  <i class="c">// 1. save a copy (copy constructor)</i>
+    ++_raw;            <i class="c">// 2. change the real object</i>
+    <i class="k">return</i> old;        <i class="c">// 3. return the saved, old value</i>
+}</code></pre></figure><div class="bi "><p class="ar" dir="rtl" lang="ar">تعيد <code dir="ltr">Fixed</code> بالقيمة لا بمرجع، لأن <code dir="ltr">old</code> كائن محلي سيختفي بعد انتهاء الدالة، ولأن المطلوب هو القيمة <b>القديمة</b> لا الكائن بعد تعديله.</p><p class="en" dir="ltr" lang="en">It returns <code dir="ltr">Fixed</code> by value, not by reference, because <code dir="ltr">old</code> is a local object that disappears when the function ends, and because what we want is the <b>old</b> value, not the modified object.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed a(<i class="n">5</i>);
+Fixed b = a++;    <i class="c">// b = 5, a = 5.00390625</i>
+Fixed c = ++a;    <i class="c">// a = 5.0078125, c = 5.0078125</i></code></pre></figure><aside class="call warn"><div class="tag"><span class="star"></span><span class="ar" lang="ar">تحذير</span><span class="en" lang="en">Warning</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">لا تجعل أياً منها <code dir="ltr">const</code>، فكلها تغيّر الكائن.</p><p class="en" dir="ltr" lang="en">Do not make any of them <code dir="ltr">const</code>: they all change the object.</p></div></aside><aside class="call tip"><div class="tag"><span class="star"></span><span class="ar" lang="ar">فكرة</span><span class="en" lang="en">Tip</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">الصيغة القبلية <code dir="ltr">++a</code> أسرع قليلاً مع الكائنات لأنها لا تنشئ نسخة. إذا لم تحتج القيمة القديمة، فاستخدم <code dir="ltr">++a</code>.</p><p class="en" dir="ltr" lang="en">Prefix <code dir="ltr">++a</code> is slightly faster with objects because it makes no copy. When you do not need the old value, use <code dir="ltr">++a</code>.</p></div></aside><h3 id="incdec-4"><span class="ar" lang="ar" dir="rtl">مخرجات التمرين خطوة بخطوة</span><span class="en" lang="en" dir="ltr">The exercise output step by step</span></h3><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed a;                         <i class="c">// raw 0</i>
+<i class="t">std</i>::<i class="t">cout</i> &lt;&lt; a &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;     <i class="c">// 0</i>
+<i class="t">std</i>::<i class="t">cout</i> &lt;&lt; ++a &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;   <i class="c">// raw 1 -&gt; 0.00390625 (a after the change)</i>
+<i class="t">std</i>::<i class="t">cout</i> &lt;&lt; a &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;     <i class="c">// 0.00390625</i>
+<i class="t">std</i>::<i class="t">cout</i> &lt;&lt; a++ &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;   <i class="c">// prints the OLD value 0.00390625, then raw becomes 2</i>
+<i class="t">std</i>::<i class="t">cout</i> &lt;&lt; a &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;     <i class="c">// 0.0078125</i></code></pre></figure><div class="scroll tbl"><table><thead><tr><th dir="ltr"></th><th><span class="ar" lang="ar" dir="rtl">القبلية</span><span class="en" lang="en" dir="ltr">Prefix <code dir="ltr">++a</code></span></th><th><span class="ar" lang="ar" dir="rtl">البعدية</span><span class="en" lang="en" dir="ltr">Postfix <code dir="ltr">a++</code></span></th></tr></thead><tbody><tr><td><span class="ar" lang="ar" dir="rtl">الترتيب</span><span class="en" lang="en" dir="ltr">Order</span></td><td><span class="ar" lang="ar" dir="rtl">تغيير ثم إرجاع</span><span class="en" lang="en" dir="ltr">change, then return</span></td><td><span class="ar" lang="ar" dir="rtl">حفظ، تغيير، إرجاع القديم</span><span class="en" lang="en" dir="ltr">save, change, return old</span></td></tr><tr><td><span class="ar" lang="ar" dir="rtl">يعيد</span><span class="en" lang="en" dir="ltr">Returns</span></td><td dir="rtl"><code dir="ltr">Fixed&amp;</code> (الكائن نفسه / <bdi>the object itself</bdi>)</td><td dir="rtl"><code dir="ltr">Fixed</code> (نسخة قديمة / <bdi>an old copy</bdi>)</td></tr><tr><td><span class="ar" lang="ar" dir="rtl">المعامل</span><span class="en" lang="en" dir="ltr">Parameter</span></td><td><span class="ar" lang="ar" dir="rtl">لا شيء</span><span class="en" lang="en" dir="ltr">none</span></td><td><span class="ar" lang="ar" dir="rtl"><code dir="ltr">int</code> وهمي</span><span class="en" lang="en" dir="ltr">a dummy <code dir="ltr">int</code></span></td></tr><tr><td><span class="ar" lang="ar" dir="rtl">نسخة إضافية</span><span class="en" lang="en" dir="ltr">Extra copy</span></td><td><span class="ar" lang="ar" dir="rtl">لا</span><span class="en" lang="en" dir="ltr">no</span></td><td><span class="ar" lang="ar" dir="rtl">نعم</span><span class="en" lang="en" dir="ltr">yes</span></td></tr></tbody></table></div><section class="sum"><h4><span class="ar" lang="ar">الخلاصة</span><span class="en" lang="en">Summary</span></h4><div class="bi stars"><ul class="ar" dir="rtl" lang="ar"><li><code dir="ltr">++a</code> تغيّر ثم تعيد <code dir="ltr">*this</code> بمرجع</li><li><code dir="ltr">a++</code> تحفظ نسخة، تغيّر، ثم تعيد النسخة بالقيمة</li><li><code dir="ltr">int</code> الوهمي يميّز البعدية</li><li>الخطوة الواحدة تساوي <code dir="ltr">1/256</code></li><li>لا <code dir="ltr">const</code> لأنها تغيّر الكائن</li><li>القبلية أسرع لأنها بلا نسخة</li></ul><ul class="en" dir="ltr" lang="en"><li><code dir="ltr">++a</code> changes, then returns <code dir="ltr">*this</code> by reference</li><li><code dir="ltr">a++</code> saves a copy, changes, then returns the copy by value</li><li>The dummy <code dir="ltr">int</code> marks postfix</li><li>One step = 1/256</li><li>Not <code dir="ltr">const</code>, because they change the object</li><li>Prefix is faster because it makes no copy</li></ul></div></section><div class="ex"><div class="qh"><span class="ar" lang="ar">تمرين</span><span class="en" lang="en">Exercise</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">اكتب <code dir="ltr">operator--(int)</code>.</p><p class="en" dir="ltr" lang="en">Write <code dir="ltr">operator--(int)</code>.</p></div><details><summary><span class="ar" lang="ar">عرض الحل</span><span class="en" lang="en">Show answer</span></summary><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed Fixed::<i class="k">operator</i>--(<i class="k">int</i>)
+{
+    Fixed old(*<i class="k">this</i>);
+    --_raw;
+    <i class="k">return</i> old;
+}</code></pre></figure></details></div>
+<nav class="pn"><a href="#arith" class="prev"><small><span class="ar" lang="ar">السابق</span><span class="en" lang="en">Previous</span></small><span class="ar" lang="ar">المعاملات الحسابية</span><span class="en" lang="en">Arithmetic operators</span></a><a href="#minmax" class="next"><small><span class="ar" lang="ar">التالي</span><span class="en" lang="en">Next</span></small><span class="ar" lang="ar">min و max الثابتتان</span><span class="en" lang="en">The static min and max</span></a></nav></article>
+<article class="ch" id="minmax">
+<header class="chh"><div class="badge"><svg class="nstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61.8 37.6 97.6 38.2 69.1 59.8 79.4 94 50 73.6 20.6 94 30.9 59.8 2.4 38.2 38.2 37.6Z"/></svg><b>7</b></div>
+<h2><span class="ar" lang="ar" dir="rtl">min و max الثابتتان</span><span class="en" lang="en" dir="ltr">The static min and max</span></h2></header>
+<div class="bi lead"><p class="ar" dir="rtl" lang="ar">دالتان تعيدان الأصغر أو الأكبر من كائنين. هما <code dir="ltr">static</code> لأنهما لا تعملان على كائن معين، ولكل منهما نسختان: عادية و<code dir="ltr">const</code>.</p><p class="en" dir="ltr" lang="en">Two functions that return the smaller or larger of two objects. They are <code dir="ltr">static</code> because they do not work on one particular object, and each has two versions: a normal one and a <code dir="ltr">const</code> one.</p></div>
+<nav class="inch"><div class="inh"><span class="ar" lang="ar">في هذا الفصل</span><span class="en" lang="en">In this chapter</span></div><ol><li><a href="#minmax-1"><span class="ar" lang="ar">لماذا <bdi>static</bdi>؟</span><span class="en" lang="en">Why static?</span></a></li><li><a href="#minmax-2"><span class="ar" lang="ar">النسختان</span><span class="en" lang="en">The two versions</span></a></li></ol></nav>
+<aside class="call ref"><div class="tag"><span class="star"></span><span class="ar" lang="ar">سبق في <bdi>C00</bdi></span><span class="en" lang="en">Already in C00</span></div><a class="refl" href="https://claude.ai/artifact/MU1vPyxJZFyfEfDfCTLHKb#staticfn"><span class="ar" lang="ar"><bdi>C00</bdi> · الفصل 13: الدوال الثابتة (static)</span><span class="en" lang="en" dir="ltr">C00 · Chapter 13: Static member functions</span></a><div class="bi "><p class="ar" dir="rtl" lang="ar">الدالة <code dir="ltr">static</code> تخص الصنف وتُستدعى بـ <code dir="ltr">ClassName::f()</code>، وليس فيها <code dir="ltr">this</code>.</p><p class="en" dir="ltr" lang="en">A <code dir="ltr">static</code> function belongs to the class, is called as <code dir="ltr">ClassName::f()</code>, and has no <code dir="ltr">this</code>.</p></div></aside><h3 id="minmax-1"><span class="ar" lang="ar" dir="rtl">لماذا <bdi>static</bdi>؟</span><span class="en" lang="en" dir="ltr">Why static?</span></h3><div class="bi "><p class="ar" dir="rtl" lang="ar"><code dir="ltr">Fixed::min(a, b)</code> لا تخص <code dir="ltr">a</code> ولا <code dir="ltr">b</code>، بل تقارن الاثنين على قدم المساواة. لذلك لا معنى لاستدعائها على أحدهما، فنجعلها <code dir="ltr">static</code> ونستدعيها باسم الصنف.</p><p class="en" dir="ltr" lang="en"><code dir="ltr">Fixed::min(a, b)</code> belongs to neither <code dir="ltr">a</code> nor <code dir="ltr">b</code>; it compares the two on equal terms. So calling it on one of them makes no sense, and we make it <code dir="ltr">static</code> and call it through the class name.</p></div><h3 id="minmax-2"><span class="ar" lang="ar" dir="rtl">النسختان</span><span class="en" lang="en" dir="ltr">The two versions</span></h3><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="k">static</i> Fixed&amp;       min(Fixed&amp; a, Fixed&amp; b);
+<i class="k">static</i> <i class="k">const</i> Fixed&amp; min(<i class="k">const</i> Fixed&amp; a, <i class="k">const</i> Fixed&amp; b);
+<i class="k">static</i> Fixed&amp;       max(Fixed&amp; a, Fixed&amp; b);
+<i class="k">static</i> <i class="k">const</i> Fixed&amp; max(<i class="k">const</i> Fixed&amp; a, <i class="k">const</i> Fixed&amp; b);</code></pre></figure><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed&amp; Fixed::min(Fixed&amp; a, Fixed&amp; b)
+{
+    <i class="k">return</i> (a &lt; b) ? a : b;
+}
+
+<i class="k">const</i> Fixed&amp; Fixed::min(<i class="k">const</i> Fixed&amp; a, <i class="k">const</i> Fixed&amp; b)
+{
+    <i class="k">return</i> (a &lt; b) ? a : b;
+}</code></pre></figure><div class="bi "><p class="ar" dir="rtl" lang="ar">الشرط الثلاثي <code dir="ltr">(a &lt; b) ? a : b</code> يعني: إذا كان <code dir="ltr">a &lt; b</code> صحيحاً فأعِد <code dir="ltr">a</code>، وإلا فأعِد <code dir="ltr">b</code>. وهو يستخدم <code dir="ltr">operator&lt;</code> الذي كتبناه.</p><p class="en" dir="ltr" lang="en">The ternary <code dir="ltr">(a &lt; b) ? a : b</code> means: if <code dir="ltr">a &lt; b</code> is true, return <code dir="ltr">a</code>; otherwise return <code dir="ltr">b</code>. It uses the <code dir="ltr">operator&lt;</code> we wrote.</p></div><div class="bi list"><ul class="ar" dir="rtl" lang="ar"><li>تعيد <b>مرجعاً</b> إلى أحد الكائنين الأصليين، لا نسخة منه</li><li>النسخة العادية تعيد <code dir="ltr">Fixed&amp;</code>، فيمكنك تعديل الكائن الأصغر عبرها</li><li>النسخة <code dir="ltr">const</code> لازمة للكائنات الثابتة، لأن الكائن الثابت لا يمكن إرجاعه كمرجع غير ثابت</li><li>المترجم يختار النسخة المناسبة تلقائياً حسب نوع المعاملات</li></ul><ul class="en" dir="ltr" lang="en"><li>They return a <b>reference</b> to one of the two original objects, not a copy</li><li>The normal version returns <code dir="ltr">Fixed&amp;</code>, so you can change the smaller object through it</li><li>The <code dir="ltr">const</code> version is needed for const objects, because a const object cannot be returned as a non-const reference</li><li>The compiler picks the right version automatically from the argument types</li></ul></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed       a(<i class="n">3</i>);
+Fixed <i class="k">const</i> b(<i class="n">10</i>.1016f);
+Fixed::min(a, a)++;                        <i class="c">// normal version: changes a itself</i>
+<i class="t">std</i>::<i class="t">cout</i> &lt;&lt; Fixed::max(a, b) &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;  <i class="c">// b is const -&gt; const version -&gt; 10.1016</i></code></pre></figure><aside class="call warn"><div class="tag"><span class="star"></span><span class="ar" lang="ar">تحذير</span><span class="en" lang="en">Warning</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">إرجاع المرجع آمن هنا لأن الكائنين يأتيان من خارج الدالة ويعيشان بعدها. لا تفعل ذلك أبداً مع كائن أنشأته داخل الدالة.</p><p class="en" dir="ltr" lang="en">Returning a reference is safe here because both objects come from outside the function and live on after it. Never do this with an object created inside the function.</p></div></aside><section class="sum"><h4><span class="ar" lang="ar">الخلاصة</span><span class="en" lang="en">Summary</span></h4><div class="bi stars"><ul class="ar" dir="rtl" lang="ar"><li><code dir="ltr">min</code> و<code dir="ltr">max</code> دالتان <code dir="ltr">static</code> تُستدعيان بـ <code dir="ltr">Fixed::</code></li><li>تعيدان مرجعاً إلى الكائن الأصلي بلا نسخ</li><li>نسخة عادية <code dir="ltr">Fixed&amp;</code> ونسخة <code dir="ltr">const Fixed&amp;</code></li><li>الكائن الثابت يستدعي النسخة الثابتة تلقائياً</li><li><code dir="ltr">(a &lt; b) ? a : b</code> تستخدم <code dir="ltr">operator&lt;</code></li></ul><ul class="en" dir="ltr" lang="en"><li><code dir="ltr">min</code> and <code dir="ltr">max</code> are <code dir="ltr">static</code> functions called with <code dir="ltr">Fixed::</code></li><li>They return a reference to the original object with no copy</li><li>A normal <code dir="ltr">Fixed&amp;</code> version and a <code dir="ltr">const Fixed&amp;</code> version</li><li>A const object automatically uses the const version</li><li><code dir="ltr">(a &lt; b) ? a : b</code> relies on <code dir="ltr">operator&lt;</code></li></ul></div></section><div class="ex"><div class="qh"><span class="ar" lang="ar">تمرين</span><span class="en" lang="en">Exercise</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">لماذا يفشل الترجمة إذا حذفنا النسخة <code dir="ltr">const</code> واستدعينا <code dir="ltr">Fixed::max(a, b)</code> و<code dir="ltr">b</code> ثابت؟</p><p class="en" dir="ltr" lang="en">Why does compilation fail if we remove the <code dir="ltr">const</code> version and call <code dir="ltr">Fixed::max(a, b)</code> with a const <code dir="ltr">b</code>?</p></div><details><summary><span class="ar" lang="ar">عرض الحل</span><span class="en" lang="en">Show answer</span></summary><div class="bi "><p class="ar" dir="rtl" lang="ar">لأن النسخة الوحيدة الباقية تطلب <code dir="ltr">Fixed&amp;</code> غير ثابت، ولا يمكن ربط كائن ثابت بمرجع غير ثابت، وإلا لاستطعت تعديله عبر المرجع.</p><p class="en" dir="ltr" lang="en">Because the only remaining version wants a non-const <code dir="ltr">Fixed&amp;</code>, and a const object cannot bind to a non-const reference, or you could change it through that reference.</p></div></details></div>
+<nav class="pn"><a href="#incdec" class="prev"><small><span class="ar" lang="ar">السابق</span><span class="en" lang="en">Previous</span></small><span class="ar" lang="ar">الزيادة والنقصان</span><span class="en" lang="en">Increment and decrement</span></a><a href="#project" class="next"><small><span class="ar" lang="ar">التالي</span><span class="en" lang="en">Next</span></small><span class="ar" lang="ar">المشروع النهائي: صنف Fixed كامل</span><span class="en" lang="en">Final project: the complete Fixed class</span></a></nav></article>
+<div class="partband" id="part5"><span class="ar" lang="ar">الجزء 5 · المشروع والملاحق</span><span class="en" lang="en">Part 5 · Project and appendices</span></div>
+<article class="ch" id="project">
+<header class="chh"><div class="badge"><svg class="nstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61.8 37.6 97.6 38.2 69.1 59.8 79.4 94 50 73.6 20.6 94 30.9 59.8 2.4 38.2 38.2 37.6Z"/></svg><b>8</b></div>
+<h2><span class="ar" lang="ar" dir="rtl">المشروع النهائي: صنف Fixed كامل</span><span class="en" lang="en" dir="ltr">Final project: the complete Fixed class</span></h2></header>
+<div class="bi lead"><p class="ar" dir="rtl" lang="ar">كل ما بنيناه في صنف واحد: الشكل القانوني، ومُنشئات التحويل، والمقارنة، والحساب، والزيادة والنقصان، و<code dir="ltr">min</code> و<code dir="ltr">max</code>، و<code dir="ltr">operator&lt;&lt;</code>. تمت ترجمته بـ <code dir="ltr">-Wall -Wextra -Werror -std=c++98</code>، ويطبع مخرجات التمرين الرسمي حرفياً.</p><p class="en" dir="ltr" lang="en">Everything we built, in one class: the canonical form, conversion constructors, comparison, arithmetic, increment and decrement, <code dir="ltr">min</code> and <code dir="ltr">max</code>, and <code dir="ltr">operator&lt;&lt;</code>. It compiles with <code dir="ltr">-Wall -Wextra -Werror -std=c++98</code> and prints the official exercise output word for word.</p></div>
+
+<h3 id="project-1"><span class="ar" lang="ar" dir="rtl">خريطة الملفات</span><span class="en" lang="en" dir="ltr">Map of the files</span></h3><div class="scroll tbl"><table><thead><tr><th><span class="ar" lang="ar" dir="rtl">الجزء من <bdi>Fixed</bdi></span><span class="en" lang="en" dir="ltr">Part of Fixed</span></th><th><span class="ar" lang="ar" dir="rtl">الفصل</span><span class="en" lang="en" dir="ltr">Chapter</span></th></tr></thead><tbody><tr><td><span class="ar" lang="ar" dir="rtl">الدوال الأربع و<code dir="ltr">this != &amp;other</code></span><span class="en" lang="en" dir="ltr">The four functions and <code dir="ltr">this != &amp;other</code></span></td><td dir="ltr">1</td></tr><tr><td><span class="ar" lang="ar" dir="rtl"><code dir="ltr">operator&lt;&lt;</code> غير العضو</span><span class="en" lang="en" dir="ltr">The non-member <code dir="ltr">operator&lt;&lt;</code></span></td><td dir="ltr">2</td></tr><tr><td><span class="ar" lang="ar" dir="rtl"><code dir="ltr">_fractionalBits</code> و<code dir="ltr">roundf</code> و<code dir="ltr">toFloat</code> و<code dir="ltr">toInt</code></span><span class="en" lang="en" dir="ltr"><code dir="ltr">_fractionalBits</code>, <code dir="ltr">roundf</code>, <code dir="ltr">toFloat</code>, <code dir="ltr">toInt</code></span></td><td dir="ltr">3</td></tr><tr><td><span class="ar" lang="ar" dir="rtl">معاملات المقارنة الستة</span><span class="en" lang="en" dir="ltr">The six comparison operators</span></td><td dir="ltr">4</td></tr><tr><td dir="ltr"><code dir="ltr">+ - * /</code></td><td dir="ltr">5</td></tr><tr><td><span class="ar" lang="ar" dir="rtl"><code dir="ltr">++</code> و<code dir="ltr">--</code></span><span class="en" lang="en" dir="ltr"><code dir="ltr">++</code> and <code dir="ltr">--</code></span></td><td dir="ltr">6</td></tr><tr><td><span class="ar" lang="ar" dir="rtl"><code dir="ltr">min</code> و<code dir="ltr">max</code></span><span class="en" lang="en" dir="ltr"><code dir="ltr">min</code> and <code dir="ltr">max</code></span></td><td dir="ltr">7</td></tr></tbody></table></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><span class="cap">Fixed.hpp</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="p">#ifndef</i><i class="s"> FIXED_HPP</i>
+<i class="p">#define</i><i class="s"> FIXED_HPP</i>
+
+<i class="p">#include</i><i class="s"> &lt;iostream&gt;</i>
+
+<i class="k">class</i> Fixed
+{
+    <i class="k">private</i>:
+        <i class="k">int</i>              _raw;                  <i class="c">// the raw value</i>
+        <i class="k">static</i> <i class="k">const</i> <i class="k">int</i> _fractionalBits = <i class="n">8</i>;   <i class="c">// shared, constant</i>
+
+    <i class="k">public</i>:
+        <i class="c">// Orthodox Canonical Form</i>
+        Fixed();
+        Fixed(<i class="k">const</i> Fixed&amp; other);
+        Fixed&amp; <i class="k">operator</i>=(<i class="k">const</i> Fixed&amp; other);
+        ~Fixed();
+
+        <i class="c">// conversion constructors</i>
+        Fixed(<i class="k">const</i> <i class="k">int</i> value);
+        Fixed(<i class="k">const</i> <i class="k">float</i> value);
+
+        <i class="k">int</i>   getRawBits() <i class="k">const</i>;
+        <i class="k">void</i>  setRawBits(<i class="k">int</i> <i class="k">const</i> raw);
+        <i class="k">float</i> toFloat() <i class="k">const</i>;
+        <i class="k">int</i>   toInt() <i class="k">const</i>;
+
+        <i class="c">// comparison</i>
+        <i class="k">bool</i> <i class="k">operator</i>&gt;(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+        <i class="k">bool</i> <i class="k">operator</i>&lt;(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+        <i class="k">bool</i> <i class="k">operator</i>&gt;=(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+        <i class="k">bool</i> <i class="k">operator</i>&lt;=(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+        <i class="k">bool</i> <i class="k">operator</i>==(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+        <i class="k">bool</i> <i class="k">operator</i>!=(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+
+        <i class="c">// arithmetic</i>
+        Fixed <i class="k">operator</i>+(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+        Fixed <i class="k">operator</i>-(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+        Fixed <i class="k">operator</i>*(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+        Fixed <i class="k">operator</i>/(<i class="k">const</i> Fixed&amp; other) <i class="k">const</i>;
+
+        <i class="c">// increment / decrement</i>
+        Fixed&amp; <i class="k">operator</i>++();      <i class="c">// prefix</i>
+        Fixed  <i class="k">operator</i>++(<i class="k">int</i>);   <i class="c">// postfix</i>
+        Fixed&amp; <i class="k">operator</i>--();
+        Fixed  <i class="k">operator</i>--(<i class="k">int</i>);
+
+        <i class="c">// min / max</i>
+        <i class="k">static</i> Fixed&amp;       min(Fixed&amp; a, Fixed&amp; b);
+        <i class="k">static</i> <i class="k">const</i> Fixed&amp; min(<i class="k">const</i> Fixed&amp; a, <i class="k">const</i> Fixed&amp; b);
+        <i class="k">static</i> Fixed&amp;       max(Fixed&amp; a, Fixed&amp; b);
+        <i class="k">static</i> <i class="k">const</i> Fixed&amp; max(<i class="k">const</i> Fixed&amp; a, <i class="k">const</i> Fixed&amp; b);
+};
+
+<i class="t">std</i>::ostream&amp; <i class="k">operator</i>&lt;&lt;(<i class="t">std</i>::ostream&amp; out, <i class="k">const</i> Fixed&amp; fixed);
+
+<i class="p">#endif</i></code></pre></figure><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><span class="cap">Fixed.cpp</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="p">#include</i><i class="s"> "Fixed.hpp"</i>
+<i class="p">#include</i><i class="s"> &lt;cmath&gt;</i>
+
+<i class="c">// ---------- Orthodox Canonical Form ----------</i>
+
+Fixed::Fixed() : _raw(<i class="n">0</i>)
+{
+}
+
+Fixed::Fixed(<i class="k">const</i> Fixed&amp; other) : _raw(other._raw)
+{
+}
+
+Fixed&amp; Fixed::<i class="k">operator</i>=(<i class="k">const</i> Fixed&amp; other)
+{
+    <i class="k">if</i> (<i class="k">this</i> != &amp;other)              <i class="c">// self-assignment check</i>
+        <i class="k">this</i>-&gt;_raw = other._raw;
+    <i class="k">return</i> *<i class="k">this</i>;
+}
+
+Fixed::~Fixed()
+{
+}
+
+<i class="c">// ---------- conversions ----------</i>
+
+Fixed::Fixed(<i class="k">const</i> <i class="k">int</i> value) : _raw(value * (<i class="n">1</i> &lt;&lt; _fractionalBits))
+{
+    <i class="c">// value * 256 instead of value &lt;&lt; 8: also safe for negative numbers</i>
+}
+
+Fixed::Fixed(<i class="k">const</i> <i class="k">float</i> value)
+    : _raw(<i class="k">static_cast</i>&lt;<i class="k">int</i>&gt;(roundf(value * (<i class="n">1</i> &lt;&lt; _fractionalBits))))
+{
+}
+
+<i class="k">int</i> Fixed::getRawBits() <i class="k">const</i>            { <i class="k">return</i> _raw; }
+<i class="k">void</i> Fixed::setRawBits(<i class="k">int</i> <i class="k">const</i> raw)    { _raw = raw; }
+
+<i class="k">float</i> Fixed::toFloat() <i class="k">const</i>
+{
+    <i class="k">return</i> <i class="k">static_cast</i>&lt;<i class="k">float</i>&gt;(_raw) / (<i class="n">1</i> &lt;&lt; _fractionalBits);
+}
+
+<i class="k">int</i> Fixed::toInt() <i class="k">const</i>
+{
+    <i class="k">return</i> _raw &gt;&gt; _fractionalBits;
+}
+
+<i class="c">// ---------- comparison: compare raw values ----------</i>
+
+<i class="k">bool</i> Fixed::<i class="k">operator</i>&gt;(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i>  { <i class="k">return</i> _raw &gt; o._raw; }
+<i class="k">bool</i> Fixed::<i class="k">operator</i>&lt;(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i>  { <i class="k">return</i> _raw &lt; o._raw; }
+<i class="k">bool</i> Fixed::<i class="k">operator</i>&gt;=(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i> { <i class="k">return</i> _raw &gt;= o._raw; }
+<i class="k">bool</i> Fixed::<i class="k">operator</i>&lt;=(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i> { <i class="k">return</i> _raw &lt;= o._raw; }
+<i class="k">bool</i> Fixed::<i class="k">operator</i>==(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i> { <i class="k">return</i> _raw == o._raw; }
+<i class="k">bool</i> Fixed::<i class="k">operator</i>!=(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i> { <i class="k">return</i> _raw != o._raw; }
+
+<i class="c">// ---------- arithmetic: always a new object ----------</i>
+
+Fixed Fixed::<i class="k">operator</i>+(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i>
+{
+    Fixed r;
+    r.setRawBits(_raw + o._raw);
+    <i class="k">return</i> r;
+}
+
+Fixed Fixed::<i class="k">operator</i>-(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i>
+{
+    Fixed r;
+    r.setRawBits(_raw - o._raw);
+    <i class="k">return</i> r;
+}
+
+Fixed Fixed::<i class="k">operator</i>*(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i>
+{
+    Fixed r;
+    <i class="k">long</i> product = <i class="k">static_cast</i>&lt;<i class="k">long</i>&gt;(_raw) * o._raw;      <i class="c">// wider type during the math</i>
+    r.setRawBits(<i class="k">static_cast</i>&lt;<i class="k">int</i>&gt;(product / (<i class="n">1</i> &lt;&lt; _fractionalBits)));
+    <i class="k">return</i> r;
+}
+
+Fixed Fixed::<i class="k">operator</i>/(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i>
+{
+    Fixed r;
+    <i class="k">if</i> (o._raw == <i class="n">0</i>)
+    {
+        <i class="t">std</i>::<i class="t">cerr</i> &lt;&lt; <i class="s">"Error: division by zero"</i> &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+        <i class="k">return</i> r;
+    }
+    <i class="k">long</i> scaled = <i class="k">static_cast</i>&lt;<i class="k">long</i>&gt;(_raw) * (<i class="n">1</i> &lt;&lt; _fractionalBits);
+    r.setRawBits(<i class="k">static_cast</i>&lt;<i class="k">int</i>&gt;(scaled / o._raw));
+    <i class="k">return</i> r;
+}
+
+<i class="c">// ---------- increment / decrement: one raw step = 1/256 ----------</i>
+
+Fixed&amp; Fixed::<i class="k">operator</i>++()
+{
+    ++_raw;
+    <i class="k">return</i> *<i class="k">this</i>;
+}
+
+Fixed Fixed::<i class="k">operator</i>++(<i class="k">int</i>)
+{
+    Fixed old(*<i class="k">this</i>);
+    ++_raw;
+    <i class="k">return</i> old;
+}
+
+Fixed&amp; Fixed::<i class="k">operator</i>--()
+{
+    --_raw;
+    <i class="k">return</i> *<i class="k">this</i>;
+}
+
+Fixed Fixed::<i class="k">operator</i>--(<i class="k">int</i>)
+{
+    Fixed old(*<i class="k">this</i>);
+    --_raw;
+    <i class="k">return</i> old;
+}
+
+<i class="c">// ---------- min / max ----------</i>
+
+Fixed&amp; Fixed::min(Fixed&amp; a, Fixed&amp; b)                    { <i class="k">return</i> (a &lt; b) ? a : b; }
+<i class="k">const</i> Fixed&amp; Fixed::min(<i class="k">const</i> Fixed&amp; a, <i class="k">const</i> Fixed&amp; b)  { <i class="k">return</i> (a &lt; b) ? a : b; }
+Fixed&amp; Fixed::max(Fixed&amp; a, Fixed&amp; b)                    { <i class="k">return</i> (a &gt; b) ? a : b; }
+<i class="k">const</i> Fixed&amp; Fixed::max(<i class="k">const</i> Fixed&amp; a, <i class="k">const</i> Fixed&amp; b)  { <i class="k">return</i> (a &gt; b) ? a : b; }
+
+<i class="c">// ---------- output ----------</i>
+
+<i class="t">std</i>::ostream&amp; <i class="k">operator</i>&lt;&lt;(<i class="t">std</i>::ostream&amp; out, <i class="k">const</i> Fixed&amp; fixed)
+{
+    out &lt;&lt; fixed.toFloat();
+    <i class="k">return</i> out;
+}</code></pre></figure><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><span class="cap">main.cpp</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="p">#include</i><i class="s"> &lt;iostream&gt;</i>
+<i class="p">#include</i><i class="s"> "Fixed.hpp"</i>
+
+<i class="k">int</i> main(<i class="k">void</i>)
+{
+    Fixed       a;
+    Fixed <i class="k">const</i> b(Fixed(<i class="n">5</i>.05f) * Fixed(<i class="n">2</i>));
+
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; a &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; ++a &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; a &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; a++ &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; a &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; b &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; Fixed::max(a, b) &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+
+    <i class="c">// extra checks</i>
+    Fixed c(-<i class="n">2</i>.5f);
+    Fixed d(<i class="n">4</i>);
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; <i class="s">"c = "</i> &lt;&lt; c &lt;&lt; <i class="s">", d = "</i> &lt;&lt; d &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; <i class="s">"c + d = "</i> &lt;&lt; c + d &lt;&lt; <i class="s">", c * d = "</i> &lt;&lt; c * d
+              &lt;&lt; <i class="s">", d / c = "</i> &lt;&lt; d / c &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; <i class="s">"c.toInt() = "</i> &lt;&lt; c.toInt() &lt;&lt; <i class="s">", d.toInt() = "</i> &lt;&lt; d.toInt() &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+    <i class="t">std</i>::<i class="t">cout</i> &lt;&lt; <i class="s">"c &lt; d: "</i> &lt;&lt; (c &lt; d) &lt;&lt; <i class="s">", min = "</i> &lt;&lt; Fixed::min(c, d) &lt;&lt; <i class="t">std</i>::<i class="t">endl</i>;
+    c = c;                                  <i class="c">// self-assignment is safe</i>
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></figure><figure class="code" dir="ltr"><figcaption><span class="lang">Makefile</span><span class="cap">Makefile</span><button type="button" class="copy">Copy</button></figcaption><pre><code>CXX      = c++
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+NAME     = fixed
+SRCS     = main.cpp Fixed.cpp
+OBJS     = <i class="t">$(SRCS:.cpp=.o)</i>
+RM       = rm -f
+
+<i class="k">all</i>: <i class="t">$(NAME)</i>
+
+<i class="t">$(NAME)</i>: <i class="t">$(OBJS)</i>
+	<i class="t">$(CXX)</i> <i class="t">$(CXXFLAGS)</i> <i class="t">$(OBJS)</i> -o <i class="t">$(NAME)</i>
+
+<i class="k">%.o</i>: %.cpp Fixed.hpp
+	<i class="t">$(CXX)</i> <i class="t">$(CXXFLAGS)</i> -c $&lt; -o <i class="t">$@</i>
+
+<i class="k">clean</i>:
+	<i class="t">$(RM)</i> <i class="t">$(OBJS)</i>
+
+<i class="k">fclean</i>: clean
+	<i class="t">$(RM)</i> <i class="t">$(NAME)</i>
+
+<i class="k">re</i>: fclean all
+
+<i class="k">.PHONY</i>: all clean fclean re</code></pre></figure><figure class="code" dir="ltr"><figcaption><span class="lang">Output</span><span class="cap">تشغيل حقيقي / A real run</span><button type="button" class="copy">Copy</button></figcaption><pre><code>$ make
+$ ./fixed
+0
+0.00390625
+0.00390625
+0.00390625
+0.0078125
+10.1016
+10.1016
+c = -2.5, d = 4
+c + d = 1.5, c * d = -10, d / c = -1.59766
+c.toInt() = -3, d.toInt() = 4
+c &lt; d: 1, min = -2.5</code></pre></figure><div class="bi "><p class="ar" dir="rtl" lang="ar">الأسطر السبعة الأولى هي المخرجات الرسمية للتمرين <bdi>ex02</bdi> كما في الـ <bdi>subject</bdi>، والباقي فحوص إضافية للأعداد السالبة. لاحظ <code dir="ltr">d / c = -1.59766</code> وليس -1.6، لأن القسمة الصحيحة تقطع الكسر الأخير، ولاحظ <code dir="ltr">c.toInt() = -3</code> بسبب الإزاحة لليمين، كما شرحنا في الفصل 3.</p><p class="en" dir="ltr" lang="en">The first seven lines are the official ex02 output from the subject; the rest are extra checks with negative numbers. Notice <code dir="ltr">d / c = -1.59766</code>, not -1.6, because integer division cuts the last fraction, and <code dir="ltr">c.toInt() = -3</code> because of the right shift, as explained in chapter 3.</p></div><div class="bi list"><ul class="ar" dir="rtl" lang="ar"><li>الهادم فارغ لأن <code dir="ltr">Fixed</code> لا يحجز ذاكرة، لكنه مكتوب لأن الشكل القانوني يطلبه</li><li>معامل الإسناد يفحص <code dir="ltr">this != &amp;other</code> ويعيد <code dir="ltr">*this</code></li><li><code dir="ltr">operator&lt;&lt;</code> معلن خارج الصنف في الترويسة ومعرّف بدون <code dir="ltr">Fixed::</code></li><li>كل المعاملات التي لا تغيّر الكائن <code dir="ltr">const</code>، ومعاملات الزيادة والنقصان ليست <code dir="ltr">const</code></li><li>الضرب والقسمة يستخدمان <code dir="ltr">long</code> في الخطوة الوسيطة، والقسمة تفحص الصفر</li></ul><ul class="en" dir="ltr" lang="en"><li>The destructor is empty because <code dir="ltr">Fixed</code> allocates no memory, but it is written because the canonical form requires it</li><li>The assignment operator checks <code dir="ltr">this != &amp;other</code> and returns <code dir="ltr">*this</code></li><li><code dir="ltr">operator&lt;&lt;</code> is declared outside the class in the header and defined without <code dir="ltr">Fixed::</code></li><li>Every operator that does not change the object is <code dir="ltr">const</code>; increment and decrement are not</li><li>Multiplication and division use <code dir="ltr">long</code> for the middle step, and division checks for zero</li></ul></div><div class="ex"><div class="qh"><span class="ar" lang="ar">تمرين</span><span class="en" lang="en">Exercise</span></div><div class="bi "><p class="ar" dir="rtl" lang="ar">طوّر المشروع: أضف <code dir="ltr">operator&gt;&gt;</code> غير عضو يقرأ عدداً عشرياً من قناة إدخال ويخزّنه في <code dir="ltr">Fixed</code>.</p><p class="en" dir="ltr" lang="en">Extend the project: add a non-member <code dir="ltr">operator&gt;&gt;</code> that reads a decimal number from an input stream into a <code dir="ltr">Fixed</code>.</p></div><details><summary><span class="ar" lang="ar">عرض الحل</span><span class="en" lang="en">Show answer</span></summary><div class="bi "><p class="ar" dir="rtl" lang="ar">نفس فكرة <code dir="ltr">operator&lt;&lt;</code>، لكن الكائن غير ثابت لأننا نغيّره، والقناة <code dir="ltr">std::istream&amp;</code>.</p><p class="en" dir="ltr" lang="en">Same idea as <code dir="ltr">operator&lt;&lt;</code>, but the object is not const because we change it, and the stream is <code dir="ltr">std::istream&amp;</code>.</p></div><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="t">std</i>::istream&amp; <i class="k">operator</i>&gt;&gt;(<i class="t">std</i>::istream&amp; in, Fixed&amp; fixed)
+{
+    <i class="k">float</i> value;
+    <i class="k">if</i> (in &gt;&gt; value)
+        fixed = Fixed(value);   <i class="c">// conversion constructor, then copy assignment</i>
+    <i class="k">return</i> in;
+}</code></pre></figure></details></div>
+<nav class="pn"><a href="#minmax" class="prev"><small><span class="ar" lang="ar">السابق</span><span class="en" lang="en">Previous</span></small><span class="ar" lang="ar">min و max الثابتتان</span><span class="en" lang="en">The static min and max</span></a><a href="#glossary" class="next"><small><span class="ar" lang="ar">التالي</span><span class="en" lang="en">Next</span></small><span class="ar" lang="ar">قاموس المصطلحات الجديدة</span><span class="en" lang="en">Glossary of new terms</span></a></nav></article>
+<article class="ch" id="glossary">
+<header class="chh"><div class="badge"><svg class="nstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61.8 37.6 97.6 38.2 69.1 59.8 79.4 94 50 73.6 20.6 94 30.9 59.8 2.4 38.2 38.2 37.6Z"/></svg><b>A</b></div>
+<h2><span class="ar" lang="ar" dir="rtl">قاموس المصطلحات الجديدة</span><span class="en" lang="en" dir="ltr">Glossary of new terms</span></h2></header>
+<div class="bi lead"><p class="ar" dir="rtl" lang="ar">المصطلحات التي ظهرت لأول مرة في <bdi>C02</bdi>. مصطلحات المستويات السابقة في قواميس <bdi>C00</bdi> وC01.</p><p class="en" dir="ltr" lang="en">The terms that first appear in C02. Earlier terms are in the C00 and C01 glossaries.</p></div>
+
+<div class="scroll tbl"><table><thead><tr><th dir="ltr">English</th><th dir="rtl">العربية</th><th><span class="ar" lang="ar" dir="rtl">الشرح</span><span class="en" lang="en" dir="ltr">Explanation</span></th></tr></thead><tbody><tr><td dir="ltr">Copy constructor</td><td dir="rtl">مُنشئ النسخ</td><td><span class="ar" lang="ar" dir="rtl">ينشئ كائناً جديداً من موجود</span><span class="en" lang="en" dir="ltr">builds a new object from an existing one</span></td></tr><tr><td dir="ltr">Copy assignment operator</td><td dir="rtl">معامل الإسناد بالنسخ</td><td><span class="ar" lang="ar" dir="rtl">ينسخ إلى كائن موجود</span><span class="en" lang="en" dir="ltr">copies into an existing object</span></td></tr><tr><td dir="ltr">Self-assignment</td><td dir="rtl">الإسناد الذاتي</td><td><span class="ar" lang="ar" dir="rtl">إسناد كائن إلى نفسه</span><span class="en" lang="en" dir="ltr">assigning an object to itself</span></td></tr><tr><td dir="ltr">Shallow copy</td><td dir="rtl">نسخ سطحي</td><td><span class="ar" lang="ar" dir="rtl">نسخ العنوان فقط</span><span class="en" lang="en" dir="ltr">copying only the address</span></td></tr><tr><td dir="ltr">Deep copy</td><td dir="rtl">نسخ عميق</td><td><span class="ar" lang="ar" dir="rtl">نسخ البيانات المشار إليها</span><span class="en" lang="en" dir="ltr">copying the pointed-to data</span></td></tr><tr><td dir="ltr">Orthodox Canonical Form</td><td dir="rtl">الشكل القانوني الأرثوذكسي</td><td><span class="ar" lang="ar" dir="rtl">الدوال الخاصة الأربع معاً</span><span class="en" lang="en" dir="ltr">the four special functions together</span></td></tr><tr><td dir="ltr">Copy elision</td><td dir="rtl">حذف النسخ</td><td><span class="ar" lang="ar" dir="rtl">المترجم يتجاوز نسخة مؤقتة</span><span class="en" lang="en" dir="ltr">the compiler skips a temporary copy</span></td></tr><tr><td dir="ltr">Operator overloading</td><td dir="rtl">تحميل المعاملات</td><td><span class="ar" lang="ar" dir="rtl">تعريف معنى علامة لصنفك</span><span class="en" lang="en" dir="ltr">defining a sign for your class</span></td></tr><tr><td dir="ltr">Conversion constructor</td><td dir="rtl">مُنشئ التحويل</td><td><span class="ar" lang="ar" dir="rtl">ينشئ كائناً من نوع آخر</span><span class="en" lang="en" dir="ltr">builds an object from another type</span></td></tr><tr><td dir="ltr">Fixed-point number</td><td dir="rtl">عدد بفاصلة ثابتة</td><td><span class="ar" lang="ar" dir="rtl">عدد صحيح يمثّل قيمة عشرية</span><span class="en" lang="en" dir="ltr">an integer representing a decimal</span></td></tr><tr><td dir="ltr">Raw value</td><td dir="rtl">القيمة الخام</td><td><span class="ar" lang="ar" dir="rtl">العدد الصحيح المخزّن فعلاً</span><span class="en" lang="en" dir="ltr">the integer actually stored</span></td></tr><tr><td dir="ltr">Fractional bits</td><td dir="rtl">بتات الكسر</td><td><span class="ar" lang="ar" dir="rtl">البتات التي تمثّل الكسر</span><span class="en" lang="en" dir="ltr">the bits that hold the fraction</span></td></tr><tr><td dir="ltr">Bit shift</td><td dir="rtl">الإزاحة بالبتات</td><td><span class="ar" lang="ar" dir="rtl">تحريك البتات يميناً أو يساراً</span><span class="en" lang="en" dir="ltr">moving bits left or right</span></td></tr><tr><td dir="ltr">Scaling factor</td><td dir="rtl">معامل التحجيم</td><td><span class="ar" lang="ar" dir="rtl">2 أس عدد بتات الكسر، هنا 256</span><span class="en" lang="en" dir="ltr">2 to the fractional bits, here 256</span></td></tr><tr><td dir="ltr">Prefix / Postfix</td><td dir="rtl">قبلي / بعدي</td><td dir="ltr"><code dir="ltr">++a</code> / <code dir="ltr">a++</code></td></tr><tr><td dir="ltr">Dummy parameter</td><td dir="rtl">معامل وهمي</td><td><span class="ar" lang="ar" dir="rtl"><code dir="ltr">int</code> يميّز الصيغة البعدية</span><span class="en" lang="en" dir="ltr">the <code dir="ltr">int</code> that marks postfix</span></td></tr><tr><td dir="ltr">Ternary operator</td><td dir="rtl">المعامل الثلاثي</td><td dir="ltr"><code dir="ltr">c ? x : y</code></td></tr><tr><td dir="ltr">Const-correctness</td><td dir="rtl">الصحة الثابتة</td><td><span class="ar" lang="ar" dir="rtl"><code dir="ltr">const</code> في كل مكان لا يتغير فيه شيء</span><span class="en" lang="en" dir="ltr"><code dir="ltr">const</code> wherever nothing changes</span></td></tr></tbody></table></div>
+<nav class="pn"><a href="#project" class="prev"><small><span class="ar" lang="ar">السابق</span><span class="en" lang="en">Previous</span></small><span class="ar" lang="ar">المشروع النهائي: صنف Fixed كامل</span><span class="en" lang="en">Final project: the complete Fixed class</span></a><a href="#cheatsheet" class="next"><small><span class="ar" lang="ar">التالي</span><span class="en" lang="en">Next</span></small><span class="ar" lang="ar">ورقة المراجعة السريعة</span><span class="en" lang="en">Quick reference</span></a></nav></article>
+<article class="ch" id="cheatsheet">
+<header class="chh"><div class="badge"><svg class="nstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61.8 37.6 97.6 38.2 69.1 59.8 79.4 94 50 73.6 20.6 94 30.9 59.8 2.4 38.2 38.2 37.6Z"/></svg><b>B</b></div>
+<h2><span class="ar" lang="ar" dir="rtl">ورقة المراجعة السريعة</span><span class="en" lang="en" dir="ltr">Quick reference</span></h2></header>
+<div class="bi lead"><p class="ar" dir="rtl" lang="ar">أهم صيغ <bdi>C02</bdi> في مكان واحد.</p><p class="en" dir="ltr" lang="en">The key C02 syntax in one place.</p></div>
+
+<figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><span class="cap">الشكل القانوني / Canonical form</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed();
+Fixed(<i class="k">const</i> Fixed&amp; other);                <i class="c">// Fixed b(a);  Fixed b = a;</i>
+Fixed&amp; <i class="k">operator</i>=(<i class="k">const</i> Fixed&amp; other)      <i class="c">// b = a;</i>
+{
+    <i class="k">if</i> (<i class="k">this</i> != &amp;other)
+        _raw = other._raw;
+    <i class="k">return</i> *<i class="k">this</i>;
+}
+~Fixed();</code></pre></figure><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><span class="cap">التحويل / Conversions</span><button type="button" class="copy">Copy</button></figcaption><pre><code>Fixed(<i class="k">const</i> <i class="k">int</i> v)   : _raw(v * (<i class="n">1</i> &lt;&lt; _fractionalBits)) {}
+Fixed(<i class="k">const</i> <i class="k">float</i> v) : _raw(<i class="k">static_cast</i>&lt;<i class="k">int</i>&gt;(roundf(v * (<i class="n">1</i> &lt;&lt; _fractionalBits)))) {}
+<i class="k">float</i> toFloat() <i class="k">const</i> { <i class="k">return</i> <i class="k">static_cast</i>&lt;<i class="k">float</i>&gt;(_raw) / (<i class="n">1</i> &lt;&lt; _fractionalBits); }
+<i class="k">int</i>   toInt()   <i class="k">const</i> { <i class="k">return</i> _raw &gt;&gt; _fractionalBits; }</code></pre></figure><figure class="code" dir="ltr"><figcaption><span class="lang">C++</span><span class="cap">المعاملات / Operators</span><button type="button" class="copy">Copy</button></figcaption><pre><code><i class="k">bool</i>  <i class="k">operator</i>&lt;(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i>;        <i class="c">// compare raw values</i>
+Fixed <i class="k">operator</i>+(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i>;        <i class="c">// new object</i>
+Fixed <i class="k">operator</i>*(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i>;        <i class="c">// (ra * rb) / 256</i>
+Fixed <i class="k">operator</i>/(<i class="k">const</i> Fixed&amp; o) <i class="k">const</i>;        <i class="c">// (ra * 256) / rb</i>
+Fixed&amp; <i class="k">operator</i>++();                          <i class="c">// prefix:  change, return *this</i>
+Fixed  <i class="k">operator</i>++(<i class="k">int</i>);                       <i class="c">// postfix: copy, change, return copy</i>
+<i class="k">static</i> <i class="k">const</i> Fixed&amp; max(<i class="k">const</i> Fixed&amp; a, <i class="k">const</i> Fixed&amp; b);
+<i class="t">std</i>::ostream&amp; <i class="k">operator</i>&lt;&lt;(<i class="t">std</i>::ostream&amp; out, <i class="k">const</i> Fixed&amp; f);   <i class="c">// non-member</i></code></pre></figure><div class="scroll tbl"><table><thead><tr><th><span class="ar" lang="ar" dir="rtl">إذا رأيت هذا الخطأ</span><span class="en" lang="en" dir="ltr">If you see</span></th><th class="ar" dir="rtl">السبب المحتمل</th><th class="en" dir="ltr">Likely cause</th></tr></thead><tbody><tr><td dir="ltr"><code dir="ltr">invalid constructor; you probably meant 'Fixed (const Fixed&amp;)'</code></td><td class="ar" dir="rtl">مُنشئ نسخ يأخذ <code dir="rtl">Fixed</code> بالقيمة</td><td class="en" dir="ltr">A copy constructor taking <code dir="ltr">Fixed</code> by value</td></tr><tr><td dir="ltr"><code dir="ltr">no match for 'operator&lt;&lt;'</code></td><td class="ar" dir="rtl">لم تعلن <code dir="rtl">operator&lt;&lt;</code> في الترويسة</td><td class="en" dir="ltr"><code dir="ltr">operator&lt;&lt;</code> not declared in the header</td></tr><tr><td dir="ltr"><code dir="ltr">'operator&lt;&lt;' must have exactly one argument</code></td><td class="ar" dir="rtl">كتبت <code dir="rtl">operator&lt;&lt;</code> بمعاملين داخل الصنف</td><td class="en" dir="ltr">Two-parameter <code dir="ltr">operator&lt;&lt;</code> written inside the class</td></tr><tr><td dir="ltr"><code dir="ltr">binding reference of type 'Fixed&amp;' to 'const Fixed' discards qualifiers</code></td><td class="ar" dir="rtl">ينقص <code dir="rtl">min</code> أو <code dir="ltr">max</code> بنسخة <code dir="ltr">const</code></td><td class="en" dir="ltr">Missing the <code dir="ltr">const</code> version of <code dir="ltr">min</code> or <code dir="ltr">max</code></td></tr><tr><td dir="ltr"><code dir="ltr">passing 'const Fixed' as 'this' discards qualifiers</code></td><td class="ar" dir="rtl">معامل أو <code dir="rtl">toFloat</code> بدون <code dir="ltr">const</code></td><td class="en" dir="ltr">An operator or <code dir="ltr">toFloat</code> without <code dir="ltr">const</code></td></tr><tr><td dir="ltr"><code dir="ltr">'roundf' was not declared</code></td><td class="ar" dir="rtl">نسيت <code dir="rtl">#include &lt;cmath&gt;</code></td><td class="en" dir="ltr">Missing <code dir="ltr">#include &lt;cmath&gt;</code></td></tr><tr><td dir="ltr"><code dir="ltr">reference to local variable returned</code></td><td class="ar" dir="rtl">إرجاع <code dir="rtl">Fixed&amp;</code> من معامل حسابي أو بعدي</td><td class="en" dir="ltr">Returning <code dir="ltr">Fixed&amp;</code> from arithmetic or postfix</td></tr></tbody></table></div>
+<nav class="pn"><a href="#glossary" class="prev"><small><span class="ar" lang="ar">السابق</span><span class="en" lang="en">Previous</span></small><span class="ar" lang="ar">قاموس المصطلحات الجديدة</span><span class="en" lang="en">Glossary of new terms</span></a></nav></article>
+  </main>
+</div>
+<div class="shade" id="shade"></div>
+<footer><span class="ar" lang="ar">كل الأمثلة الكاملة مترجمة بـ <bdi>-Wall -Wextra -Werror -std=c++98</bdi></span><span class="en" lang="en">Every complete example compiles with -Wall -Wextra -Werror -std=c++98</span></footer>
+
+<script>
+{
+const root = document.documentElement;
+let mode = 'both';
+try { mode = localStorage.getItem('cppbook-mode') || 'both'; } catch (e) {}
+const setMode = m => {
+  mode = m;
+  root.classList.remove('m-both', 'm-ar', 'm-en');
+  root.classList.add('m-' + m);
+  root.dir = m === 'en' ? 'ltr' : 'rtl';
+  root.lang = m === 'en' ? 'en' : 'ar';
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  try { localStorage.setItem('cppbook-mode', m); } catch (e) {}
+};
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+setMode(mode);
+
+const menu = document.getElementById('menu');
+const toggle = open => { document.body.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); };
+menu.addEventListener('click', () => toggle(!document.body.classList.contains('open')));
+document.getElementById('shade').addEventListener('click', () => toggle(false));
+document.getElementById('side').addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('.copy');
+  if (!b) return;
+  const txt = b.closest('figure').querySelector('pre').innerText;
+  const done = msg => { b.textContent = msg; setTimeout(() => { b.textContent = 'Copy'; }, 1500); };
+  try { navigator.clipboard.writeText(txt).then(() => done('Copied'), () => done('Select text')); } catch (err) { done('Select text'); }
+});
+
+const prog = document.getElementById('prog');
+const onScroll = () => {
+  const max = root.scrollHeight - innerHeight;
+  prog.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
+};
+addEventListener('scroll', onScroll, {passive: true});
+onScroll();
+
+const links = {};
+document.querySelectorAll('.side a').forEach(a => { links[a.getAttribute('href').slice(1)] = a; });
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    Object.values(links).forEach(a => a.classList.remove('on'));
+    const a = links[en.target.id];
+    if (a) a.classList.add('on');
+  });
+}, {rootMargin: '-20% 0px -70% 0px'});
+document.querySelectorAll('article.ch').forEach(a => io.observe(a));
+
+const sky = document.getElementById('sky');
+const drawSky = () => {
+  const W = sky.clientWidth, H = sky.clientHeight;
+  let s = 7919, out = '';
+  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const n = Math.round(W * H / 2600);
+  for (let i = 0; i < n; i++) {
+    const z = r() ** 4 * 1.5 + 0.4;
+    out += `<circle cx="${(r() * W).toFixed(1)}" cy="${(r() * H).toFixed(1)}" r="${z.toFixed(2)}" fill="#fff" opacity="${(0.25 + r() * 0.55).toFixed(2)}"/>`;
+  }
+  sky.innerHTML = out;
+};
+const ro = new ResizeObserver(drawSky);
+ro.observe(sky);
+}
+</script>
+</body>
+</html>
