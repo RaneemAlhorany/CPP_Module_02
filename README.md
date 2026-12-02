@@ -35,6 +35,53 @@ The objective is not only to implement classes, but also to make them behave nat
 
 ---
 
+# 📘 The Book: C02
+
+All my notes for this module are collected in one bilingual book (Arabic + English). It builds a complete `Fixed` class chapter by chapter and explains every new concept from scratch, with working examples, summaries and exercises with answers.
+
+**[Open the book (rendered)](https://htmlpreview.github.io/?https://github.com/RaneemAlhorany/CPP_Module_02/blob/main/C02.html)** · [Source file: `C02.html`](./C02.html)
+
+> Tip: download `C02.html` and open it in any browser to read it offline.
+
+| | |
+|---|---|
+| Chapters | 8 + glossary + quick reference |
+| Code examples | 41, all compiled with `-Wall -Wextra -Werror -std=c++98` |
+| Exercises | 8, with answers |
+| Languages | Arabic, English, or both (toggle at the top) |
+
+**What's inside:**
+
+1. **Copying objects:** copy constructor, copy assignment, self-assignment, shallow vs deep copy, the Orthodox Canonical Form, operator overloading and `operator<<`
+2. **Fixed-point numbers:** raw value, bit shifting, `static const`, `roundf`, `static_cast`, `toFloat()` and `toInt()`
+3. **The operators of Fixed:** comparison, arithmetic (and why `*` and `/` need a scaling fix), prefix vs postfix `++` / `--`, static `min()` / `max()`
+4. **Final project:** a complete `Fixed` class that prints the official ex02 output
+
+> **Level 3 of the series.** Concepts already covered in earlier levels are not repeated; each chapter points back to them.
+> Level 1, **C00**: [CPP_Module_00](https://github.com/RaneemAlhorany/CPP_Module_00) · [open it](https://htmlpreview.github.io/?https://github.com/RaneemAlhorany/CPP_Module_00/blob/main/C00.html)
+> Level 2, **C01**: [CPP_Module_01](https://github.com/RaneemAlhorany/CPP_Module_01) · [open it](https://htmlpreview.github.io/?https://github.com/RaneemAlhorany/CPP_Module_01/blob/main/C01.html)
+
+---
+
+# 🗂 Project Structure
+
+```
+CPP_Module_02/
+│
+├── c02/
+│   ├── ex00/          # My First Canonical Class
+│   ├── ex01/          # Towards a Useful Fixed Class
+│   ├── ex02/          # Fixed Point Arithmetic
+│   ├── ex03/          # BSP (bonus)
+│   └── main/
+│
+├── c02 summary/       # my concept notes (.c files)
+├── C02.html           # the book built from these notes
+└── README.md
+```
+
+---
+
 # 🗂 Exercises
 
 ## ex00 — My First Canonical Class
